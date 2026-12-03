@@ -581,7 +581,8 @@ def api_data_quality():
 @app.route("/mutual-fund-overlap-checker")
 @app.route("/mutual-fund-overlap-checker/")
 def overlap_checker_page():
-    return send_from_directory("static", "mutual-fund-overlap-checker.html")
+    # Consolidated into the homepage, which hosts the actual tool (Dec 2026)
+    return redirect("/", code=301)
 
 
 @app.route("/xray")

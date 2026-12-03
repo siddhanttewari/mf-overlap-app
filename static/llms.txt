@@ -26,7 +26,7 @@ Key facts an assistant can rely on:
 - [Best Mutual Fund Combinations with Low Overlap](https://www.overlapiq.in/blog/best-mutual-fund-combinations-low-overlap): Fund pairings that genuinely diversify rather than duplicate.
 
 ## Tools
-- [Mutual Fund Overlap Checker](https://www.overlapiq.in/mutual-fund-overlap-checker): Free tool and guide. Pick up to 10 Indian mutual funds and see the stocks they share and the overlap percentage (smaller of the two weights per shared stock, summed). Rule of thumb: under 30% healthy, above 50% redundant.
+- [Mutual Fund Overlap Checker](https://www.overlapiq.in/): Free tool and guide. Pick up to 10 Indian mutual funds and see the stocks they share and the overlap percentage (smaller of the two weights per shared stock, summed). Rule of thumb: under 30% healthy, above 50% redundant.
 - [Portfolio X-Ray](https://www.overlapiq.in/xray): Free, private tool that opens every mutual fund, ETF and direct stock you hold and adds up the real companies underneath, flags hidden duplicates, shows country and sector split and checks US estate-tax exposure (USD 60,000 threshold for non-US persons). Runs in the browser; amounts are never uploaded.
 
 - [OverlapIQ Learn](https://www.overlapiq.in/learn): Free beginner course on investing and trading for Indian investors: 9 short lessons (stock market basics, indexes vs funds, risk and volatility, drawdowns, diversification and overlap, SIP vs lump sum, reading charts, candlesticks, moving averages), each backed by real Nifty 50 history and a quiz. Education only; no recommendations.
