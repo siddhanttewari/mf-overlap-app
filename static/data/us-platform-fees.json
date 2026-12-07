@@ -1,0 +1,367 @@
+{
+  "checked": "2026-12-07",
+  "usdInr": {
+    "rate": 92.93,
+    "date": "2026-12-02",
+    "source": "RBI reference rate (via MSE)"
+  },
+  "bank": {
+    "markupPct": 1.0,
+    "markupRangeNote": "Banks typically add 0.5% to 1.2% over the RBI reference rate (INDmoney and Zerodha guides).",
+    "outwardFeeSmallInr": 500,
+    "outwardFeeLargeInr": 1000,
+    "outwardFeeThresholdUsd": 500,
+    "outwardFeeNote": "HDFC Bank RemitNow: Rs 500 up to USD 500, Rs 1,000 above, plus 18% GST. Axis: Rs 1,000 + GST (savings).",
+    "inwardFeeInr": 0,
+    "gstOnFeesPct": 18,
+    "tcsThresholdInr": 1000000,
+    "tcsPct": 20
+  },
+  "usRegulatory": {
+    "secFeePctOnSell": 0.00206
+  },
+  "platforms": [
+    {
+      "id": "indmoney",
+      "name": "INDmoney",
+      "route": "GIFT City (IFSCA Global Access)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.25,
+        "minUsd": 0,
+        "maxUsd": 25
+      },
+      "gst": true,
+      "ifscaPct": 0.005,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": true,
+      "notes": "Zero account, deposit and withdrawal fees. UCITS ETFs available.",
+      "source": "https://www.indmoney.com/pricing?type=us-stocks"
+    },
+    {
+      "id": "vested",
+      "name": "Vested (Basic)",
+      "route": "US broker (DriveWealth)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.25,
+        "minUsd": 0,
+        "maxUsd": 35
+      },
+      "gst": false,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": true,
+      "notes": "Free plan. INR withdrawals above USD 100 are free (USD 3 below that).",
+      "source": "https://vestedfinance.com/in/pricing/"
+    },
+    {
+      "id": "vested_premium",
+      "name": "Vested (Premium)",
+      "route": "US broker (DriveWealth)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.15,
+        "minUsd": 0,
+        "maxUsd": 35
+      },
+      "gst": false,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 4500,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": true,
+      "notes": "Rs 375 a month billed yearly lowers brokerage to 0.15%.",
+      "source": "https://vestedfinance.com/in/pricing/"
+    },
+    {
+      "id": "ibkr",
+      "name": "Interactive Brokers",
+      "route": "US broker (direct account)",
+      "brokerage": {
+        "type": "perShare",
+        "perShareUsd": 0.005,
+        "minUsd": 1,
+        "maxPctOfTrade": 1
+      },
+      "gst": false,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": false,
+      "notes": "Fixed pricing: USD 0.005 a share, USD 1 minimum. Residents fund the overseas account in USD through their bank (LRS).",
+      "source": "https://www.interactivebrokers.com/support/faq/content/1199529136"
+    },
+    {
+      "id": "groww",
+      "name": "Groww",
+      "route": "GIFT City (via Alpaca)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.1,
+        "minUsd": 1,
+        "maxUsd": null
+      },
+      "gst": true,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": false,
+      "notes": "0.1% or USD 1 per order, whichever is higher. No cap. Forex at bank rates; no Groww charge.",
+      "source": "https://groww.in/pricing/us-stocks"
+    },
+    {
+      "id": "zerodha",
+      "name": "Zerodha",
+      "route": "GIFT City (BSE India INX, via ViewTrade)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.1,
+        "minUsd": 0.01,
+        "maxUsd": 10
+      },
+      "gst": true,
+      "ifscaPct": 0.005,
+      "fx": {
+        "type": "fixedPct",
+        "pct": 0.5
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "Beta",
+      "fractional": true,
+      "sip": true,
+      "notes": "Negotiated 0.5% currency markup over the RBI rate when adding funds. Funding from five banks only (HDFC, ICICI, Axis, Kotak, IDFC FIRST).",
+      "source": "https://support.zerodha.com/category/trading-and-markets/general-kite/global-investing/articles/charges-for-us-investing"
+    },
+    {
+      "id": "dhan",
+      "name": "Dhan",
+      "route": "GIFT City (via ViewTrade)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.25,
+        "minUsd": 0.01,
+        "maxUsd": null
+      },
+      "gst": true,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": true,
+      "notes": "0.25% on buys and sells, no cap. Free deposits and withdrawals. GST assumed at 18%.",
+      "source": "https://dhan.co/support/platforms/us-stocks/how-does-brokerage-work-is-it-charged-on-buy-and-sell-both/"
+    },
+    {
+      "id": "upstox",
+      "name": "Upstox",
+      "route": "GIFT City",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.1,
+        "minUsd": 1,
+        "maxUsd": null
+      },
+      "gst": true,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": false,
+      "notes": "0.1% or USD 1, whichever is higher, plus GST.",
+      "source": "https://upstox.com/help-center/how-are-charges-calculated-on-us-stocks-264397/"
+    },
+    {
+      "id": "angelone",
+      "name": "Angel One",
+      "route": "GIFT City",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.1,
+        "minUsd": 0.99,
+        "maxUsd": null
+      },
+      "gst": true,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "Zero brokerage until Dec 2026",
+      "fractional": true,
+      "sip": false,
+      "notes": "Brokerage waived until December 2026, then 0.1% with a USD 0.99 minimum from January 2027 (used here).",
+      "source": "https://yourstory.com/2026/10/angel-one-zerodha-expand-us-stock-investing-access-for-indian-investors"
+    },
+    {
+      "id": "tickertape",
+      "name": "Tickertape",
+      "route": "GIFT City",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.2,
+        "minUsd": 0,
+        "maxUsd": 25
+      },
+      "gst": true,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": false,
+      "notes": "0.20% per trade, max USD 25 (Basic). PRO lowers it to 0.15% for a fee.",
+      "source": "https://www.tickertape.in/us-stocks/pricing"
+    },
+    {
+      "id": "appreciate",
+      "name": "Appreciate",
+      "route": "US broker (app-based)",
+      "brokerage": {
+        "type": "appreciate",
+        "pct": 0.05,
+        "minInr": 5,
+        "perUnitInr": 1
+      },
+      "gst": false,
+      "ifscaPct": 0,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "none",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "No bank fee (as stated)",
+      "fractional": true,
+      "sip": true,
+      "notes": "0.05% or Rs 5 (higher) plus Rs 1 a unit. States no remittance or withdrawal fee, which is why it ranks well for small monthly amounts; confirm your bank does not add its own charge. Says it has negotiated forex rates but publishes no markup, so your bank markup is used.",
+      "source": "https://appreciatewealth.com/hi/us-stocks"
+    }
+  ],
+  "notCompared": [
+    {
+      "name": "HDFC Sky",
+      "why": "Runs on Vested; check which Vested plan you are offered."
+    },
+    {
+      "name": "Kotak Neo",
+      "why": "Runs on Interactive Brokers; IBKR pricing applies."
+    },
+    {
+      "name": "Stockal",
+      "why": "Full current fee schedule not published on its site."
+    },
+    {
+      "name": "NSE IX US stock receipts",
+      "why": "New purchases stopped on 30 July 2026."
+    }
+  ],
+  "fofs": [
+    {
+      "name": "Motilal Oswal Nasdaq 100 FoF",
+      "terPct": 0.16
+    },
+    {
+      "name": "Kotak US Specific Equity Passive FoF",
+      "terPct": 0.29
+    },
+    {
+      "name": "Navi Total Stock Market US Passive FoF",
+      "terPct": 0.06
+    },
+    {
+      "name": "Franklin U.S. Opportunities Active FoF",
+      "terPct": 0.45
+    }
+  ],
+  "banks": [
+    {
+      "id": "hdfc",
+      "name": "HDFC Bank",
+      "smallInr": 500,
+      "largeInr": 1000,
+      "note": "RemitNow: Rs 500 up to USD 500, Rs 1,000 above, plus GST",
+      "source": "https://www.hdfc.bank.in/remitnow/remitnow-fees-and-charges"
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak Mahindra Bank",
+      "smallInr": 1000,
+      "largeInr": 1000,
+      "note": "Online: Rs 500 processing + Rs 500 correspondent charges, plus GST",
+      "source": "https://www.kotak.bank.in/en/digital-banking/insta-services/send-money-abroad.html"
+    },
+    {
+      "id": "sbi",
+      "name": "SBI",
+      "smallUsd": 10,
+      "largeUsd": 10,
+      "note": "USD 10 per LRS outward remittance",
+      "source": "https://sbi.bank.in/documents/16012/22770835/18092026_CHARGES+FOR+RETAIL++REMITTANCE+TRANSACTIONS.pdf"
+    },
+    {
+      "id": "axis",
+      "name": "Axis Bank (digital)",
+      "smallInr": 0,
+      "largeInr": 0,
+      "note": "Commission currently waived for digital transfers (Rs 1,000 + GST otherwise); correspondent charges may still apply",
+      "source": "https://www.axisbank.com/docs/default-source/default-document-library/outward-remittance/retail-outward-remittance-charges-and-faqs.pdf"
+    },
+    {
+      "id": "custom",
+      "name": "Other bank (enter fee)",
+      "smallInr": 1000,
+      "largeInr": 1000,
+      "note": "Enter your bank's fee per transfer"
+    }
+  ]
+}

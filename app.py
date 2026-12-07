@@ -585,6 +585,12 @@ def overlap_checker_page():
     return redirect("/", code=301)
 
 
+@app.route("/us-investing-cost-calculator")
+@app.route("/us-investing-cost-calculator/")
+def us_cost_calculator_page():
+    return send_from_directory("static", "us-investing-cost-calculator.html")
+
+
 @app.route("/xray")
 @app.route("/xray/")
 def xray_page():

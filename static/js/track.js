@@ -13,7 +13,7 @@
   var pageType = path === '/' ? 'home'
     : path === '/blog' ? 'blog_index'
     : slug ? 'blog_post'
-    : path === '/xray' ? 'tool'
+    : (path === '/xray' || path === '/us-investing-cost-calculator') ? 'tool'
     : (path === '/learn' || path.indexOf('/learn/') === 0) ? 'learn'
     : /^\/(international|sif|gift-city|reits)$/.test(path) ? 'hub' : 'other';
 
@@ -24,7 +24,7 @@
     if (/gift|lrs/.test(p)) return 'gift-city';
     if (/sif|long-short/.test(p)) return 'sif';
     if (/reit|invit/.test(p)) return 'reits';
-    if (/international|vested|indmoney|ibkr|global|nasdaq|world|emerging|us-stock|overseas|foreign/.test(p)) return 'international';
+    if (/international|vested|indmoney|ibkr|global|nasdaq|world|emerging|us-stock|us-investing|overseas|foreign/.test(p)) return 'international';
     return 'mutual-funds';
   }
   var group = path === '/' ? 'home' : groupOf();
