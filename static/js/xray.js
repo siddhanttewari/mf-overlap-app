@@ -1,4 +1,5 @@
-/* OverlapIQ Portfolio X-Ray (v13). Runs entirely in the browser: the amounts you enter never leave your device.
+/* v18 (8 Dec 2026): informal names and lists, optional amounts, plain-language reading of each overlapping pair.
+ * OverlapIQ Portfolio X-Ray (v13). Runs entirely in the browser: the amounts you enter never leave your device.
  * Only fund IDs are sent to our own API, to fetch each fund's published holdings.
  * Needs /js/xray-data.js (window.XR) and /api/xray/index + /api/holdings/<id>. */
 (function () {
@@ -35,9 +36,14 @@
     while (k !== prev) { prev = k; k = k.replace(SUFFIX, ''); }
     return k;
   }
-  var STOP = { fund: 1, plan: 1, direct: 1, regular: 1, growth: 1, option: 1, idcw: 1, dividend: 1, scheme: 1, mutual: 1, the: 1, of: 1, g: 1, dp: 1, gr: 1, 'in': 1, reinvestment: 1, payout: 1, and: 1, etf: 0 };
+  var STOP = { fund: 1, plan: 1, direct: 1, regular: 1, growth: 1, option: 1, idcw: 1, dividend: 1, scheme: 1, mutual: 1, the: 1, of: 1, g: 1, dp: 1, gr: 1, 'in': 1, reinvestment: 1, payout: 1, and: 1, sip: 1, mf: 1, etf: 0 };
+  // v18: people write "midcap", "mid-cap" and "Mid Cap" for the same thing; scheme names are normalised the same way, so all match.
+  function splitCompounds(s) {
+    return s.replace(/\b(flexi|mid|small|large|multi|micro)\s*cap\b/g, '$1 cap').replace(/\bblue\s*chip\b/g, 'bluechip')
+      .replace(/\b(nifty|sensex)(\d+)\b/g, '$1 $2').replace(/\bppfas\b/g, 'parag parikh');
+  }
   function toks(s) {
-    var t = String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/);
+    var t = splitCompounds(String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim()).split(/\s+/);
     var out = [];
     t.forEach(function (w) { if (w && !STOP[w]) out.push(w); });
     return out;
@@ -103,6 +109,8 @@
   function matchOne(rawIn) {
     var raw = String(rawIn || '').trim();
     var clean = raw.replace(/^(NSE|BSE|NASDAQ|NYSE)\s*[:\-]\s*/i, '').replace(/[.\-](NS|BO|US|L|DE|AS|PA)$/i, '').replace(/-EQ$/i, '').trim();
+    var SHORT = { ppfas: 'Parag Parikh Flexi Cap', ppfcf: 'Parag Parikh Flexi Cap', ppflexicap: 'Parag Parikh Flexi Cap', ppflexi: 'Parag Parikh Flexi Cap' };   // v18
+    if (SHORT[clean.toLowerCase().replace(/[^a-z]/g, '')]) clean = SHORT[clean.toLowerCase().replace(/[^a-z]/g, '')];
     var sym = clean.toUpperCase().replace(/\s+/g, '');
     var looksSymbol = /^[A-Z0-9&\-.]{1,15}$/.test(clean.replace(/\s+/g, '')) && !/\s/.test(clean);
     if ((XR.nonEq || []).indexOf(sym) >= 0 || (NONEQ_NAME.test(clean) && !TICK_TO_SCHEME[sym])) return { kind: 'other' };
@@ -176,12 +184,20 @@
         out.push({ raw: name, amount: isFinite(amt) ? amt : null });
       });
     } else {
-      // free text: "VOO 250000", "Parag Parikh Flexi Cap, 2,00,000", "NVDA - $1,500"
+      // free text: "VOO 250000", "Parag Parikh Flexi Cap, 2,00,000", "NVDA - $1,500", "Kotak flexicap - 3K", or just a name with no amount
       lines.forEach(function (line) {
         line = line.trim();
-        var m = /^(.*?)[\s:=\-–,]+(?:rs\.?\s*|inr\s*|₹\s*|\$\s*|usd\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:rs\.?|inr|usd|₹|\$|k|l|lakh|lakhs|cr)?\s*$/i.exec(line);
+        if (/:\s*$/.test(line) || /^(my|our)\b.*\bportfolio\b/i.test(line) || /^total\b/i.test(line)) return;   // v18: chatter such as "My portfolio:"
+        line = line.replace(/^\s*(?:[-*\u2022]\s*|\d{1,2}\s*[.)]\s*|\d{1,2}\s+[-:]\s+)/, '')                       // bullets and numbering
+          .replace(/\s*(?:\/\s*(?:month|mo)|per\s*month|a\s*month|monthly|pm|sip)\s*$/i, '').trim();            // "2k per month" / "2k SIP"
+        if (!line) return;
+        var m = /^(.*?)[\s:=\-\u2013,]+(?:rs\.?\s*|inr\s*|\u20b9\s*|\$\s*|usd\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:rs\.?|inr|usd|\u20b9|\$|k|l|lakh|lakhs|cr)?\s*$/i.exec(line);
         if (m && m[1].trim()) {
-          var v = num(m[2]); var tail = /(k|lakhs?|l|cr)\s*$/i.exec(line);
+          var tail = /(k|lakhs?|l|cr)\s*$/i.exec(line);
+          // a number that is part of an index name ("Nifty 50", "Nasdaq 100") is not an amount
+          if (!tail && !/[\u20b9$]|\brs\b|\binr\b|\busd\b/i.test(line) && /^(30|50|100|150|200|250|400|500|600)$/.test(m[2]) &&
+              /(nifty|next|nasdaq|sensex|s&p|sp|msci|midcap|smallcap|momentum|quality|alpha|weight|bse|top|mid|small|large)\s*$/i.test(m[1].trim())) { out.push({ raw: line, amount: null }); return; }
+          var v = num(m[2]);
           if (tail) { var u = tail[1].toLowerCase(); v *= (u === 'k' ? 1e3 : (u === 'cr' ? 1e7 : 1e5)); }
           out.push({ raw: m[1].replace(/[,:\-]+$/, '').trim(), amount: v });
         } else out.push({ raw: line, amount: null });
@@ -236,7 +252,7 @@
       html += '<div class="grid grid-cols-[1fr_auto] sm:grid-cols-[auto_1fr_150px_auto] gap-x-3 gap-y-2 items-center border-t border-slate-100 py-3">' +
         '<div class="order-1">' + chip + '</div>' +
         '<div class="order-3 sm:order-2 col-span-2 sm:col-span-1">' + main + '</div>' +
-        '<div class="order-2 sm:order-3"><input data-uid="' + p.uid + '" class="xr-amt w-full sm:w-36 text-sm border border-slate-200 rounded-lg px-2.5 py-1.5 text-right" inputmode="decimal" placeholder="Amount" aria-label="Amount for ' + esc(label || p.raw) + '" value="' + esc(amt) + '"></div>' +
+        '<div class="order-2 sm:order-3"><input data-uid="' + p.uid + '" class="xr-amt w-full sm:w-36 text-sm border border-slate-200 rounded-lg px-2.5 py-1.5 text-right" inputmode="decimal" placeholder="Amount (optional)" aria-label="Amount for ' + esc(label || p.raw) + '" value="' + esc(amt) + '"></div>' +
         '<div class="order-2 sm:order-4 text-right"><button data-uid="' + p.uid + '" class="xr-del text-xs text-slate-400 hover:text-red-600" aria-label="Remove">Remove</button></div>' +
         '</div>';
     });
@@ -245,9 +261,15 @@
     save();
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  // v18: if nobody entered an amount (just a list of fund names), count every fund as the same size. Overlap between two funds does not depend on amounts.
+  var EQUAL_AMT = 100000;
+  function equalMode() {
+    var m = positions.filter(function (p) { return p.kind === 'fund' || p.kind === 'stock'; });
+    return m.length >= 2 && m.every(function (p) { var a = parseFloat(p.amount); return !(isFinite(a) && a > 0); });
+  }
   function amountInr(p) {
     var a = parseFloat(p.amount);
-    if (!isFinite(a) || a <= 0) return 0;
+    if (!isFinite(a) || a <= 0) return (p.kind === 'fund' || p.kind === 'stock') && equalMode() ? EQUAL_AMT : 0;
     return entryCcy() === 'USD' ? a * fx() : a;
   }
   function updateTotals() {
@@ -256,8 +278,9 @@
     var nomatch = positions.filter(function (p) { return p.kind === 'none'; }).length;
     var noamt = positions.filter(function (p) { return p.kind !== 'none' && !(amountInr(p) > 0); }).length;
     var msg = positions.length + ' rows, total ' + inr(tot);
+    if (equalMode()) msg = positions.length + ' rows. No amounts entered, so every fund will be counted as the same size. Add amounts for exact rupee figures.';
     if (nomatch) msg += ' · ' + nomatch + ' not matched yet';
-    if (noamt) msg += ' · ' + noamt + ' without an amount';
+    if (noamt && !equalMode()) msg += ' · ' + noamt + ' without an amount';
     $('xrTotals').textContent = msg;
     $('xrRun').disabled = usable.length < 1;
   }
@@ -305,7 +328,7 @@
       failed = failed.filter(function (x) { return x != null; });
       var res = compute(items, failed);
       lastResult = res; render(res);
-      track('xray_run', { positions: items.length, funds: Object.keys(ids).length, visible_pct: Math.round(res.visiblePct), unmatched: positions.filter(function (p) { return p.kind === 'none'; }).length });
+      track('xray_run', { positions: items.length, equal: res.equal ? 1 : 0, pairs: res.pairs.length, funds: Object.keys(ids).length, visible_pct: Math.round(res.visiblePct), unmatched: positions.filter(function (p) { return p.kind === 'none'; }).length });
       btn.textContent = orig; btn.disabled = false;
       var el = $('xrResults'); el.classList.remove('hidden'); el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -351,12 +374,22 @@
 
     // overlap between fund positions (same method as the analyzer: weights scaled to 100 on the listed holdings, smaller weight of each shared company)
     var funds = items.filter(function (p) { return p.kind === 'fund' && holdingsCache[p.id]; });
-    var pairs = [];
+    var pairs = [], DISP = {};
     for (var i = 0; i < funds.length; i++) for (var j = i + 1; j < funds.length; j++) {
       if (funds[i].id === funds[j].id) continue;
-      var A = scaled(funds[i].id), B = scaled(funds[j].id), o = 0;
-      Object.keys(A).forEach(function (k) { if (B[k] != null) o += Math.min(A[k], B[k]); });
-      pairs.push({ a: labelOf(funds[i]), b: labelOf(funds[j]), o: o });
+      var A = scaled(funds[i].id), B = scaled(funds[j].id), o = 0, rup = 0, shared = [];
+      var amtA = amountInr(funds[i]), amtB = amountInr(funds[j]);
+      Object.keys(A).forEach(function (k) {
+        if (B[k] == null) return;
+        var mn = Math.min(A[k], B[k]); o += mn;
+        if (k.indexOf('itemised') >= 0) return;
+        rup += Math.min(A[k] / 100 * amtA, B[k] / 100 * amtB);
+        shared.push({ name: DISP[k] || k, a: A[k], b: B[k], mn: mn });
+      });
+      shared.sort(function (x, y) { return y.mn - x.mn; });
+      var sa = schemeById(funds[i].id), sb = schemeById(funds[j].id);
+      pairs.push({ a: labelOf(funds[i]), b: labelOf(funds[j]), o: o, rup: rup, nShared: shared.length, nDiff: shared.filter(function (x) { return Math.abs(x.a - x.b) >= 2; }).length,
+        top: shared.slice(0, 3).map(function (x) { return x.name; }), catA: catShort(sa && sa.category), catB: catShort(sb && sb.category) });
     }
     pairs.sort(function (a, b) { return b.o - a.o; });
 
@@ -368,13 +401,34 @@
       else if (p.kind === 'stock' && infoOf(p.stock).cc === 'US') { us += A; usParts.push({ label: p.stock, A: A }); }
     });
     var usd = us / fx();
-    return { total: total, items: items, perPos: perPos, list: list, byCc: byCc, bySec: bySec, visibleAmt: visibleAmt, visiblePct: total ? visibleAmt / total * 100 : 0, pairs: pairs, us: us, usd: usd, usParts: usParts, failed: failed, tax: estateTax(usd) };
+    return { equal: equalMode(), total: total, items: items, perPos: perPos, list: list, byCc: byCc, bySec: bySec, visibleAmt: visibleAmt, visiblePct: total ? visibleAmt / total * 100 : 0, pairs: pairs, us: us, usd: usd, usParts: usParts, failed: failed, tax: estateTax(usd) };
     function scaled(id) {
       var rows = holdingsCache[id].rows;   // includes each ETF's unique "not itemised" bucket, exactly like the analyzer, so overlap is never inflated
       var s = rows.reduce(function (t, r) { return t + r.w; }, 0), o = {};
-      rows.forEach(function (r) { var k = normKey(r.name); o[k] = (o[k] || 0) + (s ? r.w / s * 100 : 0); });
+      rows.forEach(function (r) { var k = normKey(r.name); if (!DISP[k]) DISP[k] = r.name; o[k] = (o[k] || 0) + (s ? r.w / s * 100 : 0); });
       return o;
     }
+  }
+
+  function catShort(c) { return String(c || '').replace(/^(equity|hybrid|debt|other|solution oriented)\s*(scheme)?\s*[-:\u2013]\s*/i, '').replace(/\s+fund$/i, '').trim(); }
+
+  // v18: plain-language reading of one overlapping pair (facts only, never a buy/sell call)
+  function readPair(p, equal) {
+    var band, tone, line;
+    if (p.o >= 50) { band = 'Very high'; tone = 'text-red-700 bg-red-50 border-red-200'; line = 'These two own a large part of the same companies, in similar amounts, so in practice they tend to move alike.'; }
+    else if (p.o >= 30) { band = 'High'; tone = 'text-amber-800 bg-amber-50 border-amber-200'; line = 'A big part of these two funds is the same companies.'; }
+    else if (p.o >= 15) { band = 'Moderate'; tone = 'text-sky-900 bg-sky-50 border-sky-200'; line = 'Some shared companies, but each fund also holds plenty the other does not.'; }
+    else { band = 'Low'; tone = 'text-emerald-800 bg-emerald-50 border-emerald-200'; line = 'Mostly different companies.'; }
+    var same = p.catA && p.catB && p.catA.toLowerCase() === p.catB.toLowerCase();
+    var ctx = '';
+    if (same && p.o >= 30) ctx = 'Both are ' + esc(p.catA) + ' funds, so this much overlap is common inside one category. It does mean you hold much the same thing twice.';
+    else if (!same && p.catA && p.catB && p.o >= 30) ctx = 'Different categories (' + esc(p.catA) + ' and ' + esc(p.catB) + '), so this is more overlap than the names suggest.';
+    else if (same && p.o < 15) ctx = 'Even inside one category (' + esc(p.catA) + '), these two hold quite different companies.';
+    var f = [];
+    if (p.nShared) f.push(p.nShared + ' compan' + (p.nShared > 1 ? 'ies' : 'y') + ' in common (among the holdings we list)');
+    if (p.nShared && p.nDiff) f.push(p.nDiff + ' held in clearly different amounts');
+    if (!equal && p.rup >= 1000) f.push('at least ' + inr(p.rup) + ' of your money in the same companies');
+    return { band: band, tone: tone, text: [line, ctx].filter(Boolean).join(' '), facts: f.join(' · ') };
   }
 
   var CC_NAMES = { IN: 'India', US: 'United States', '??': 'Not classified' };
@@ -407,13 +461,16 @@
       '<div class="bg-white/15 rounded-xl p-3"><div class="text-lg sm:text-2xl font-bold">' + pct(R.visiblePct, 0) + '</div><div class="text-[11px] sm:text-xs text-indigo-100">of your money we can see by company</div></div>' +
       '</div></div>');
 
+    if (R.equal) heads.push('<div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">You did not enter amounts, so every holding is counted as the same size. Overlap between two funds does not depend on amounts, so that part is exact. The rupee figures and the top-companies list are only illustrative until you add your amounts.</div>');
+    var over5 = R.list.filter(function (e) { return e.amt / T >= 0.05; });
+    var over5Text = over5.length ? ' ' + over5.length + ' compan' + (over5.length > 1 ? 'ies are' : 'y is') + ' each above 5% of your whole portfolio: ' + over5.slice(0, 5).map(function (e) { return esc(e.name); }).join(', ') + '.' : '';
     // top companies
     var rows = R.list.slice(0, 15).map(function (e) {
       var holders = Object.keys(e.holders).map(function (u) { var p = positions.filter(function (q) { return q.uid === +u; })[0]; return p ? labelOf(p) : ''; }).filter(Boolean);
       var sub = e.direct && e.via === 1 ? 'Held directly' : ('Reached through ' + e.via + ' of your holdings' + (e.direct ? ' (including directly)' : ''));
       return { label: esc(e.name) + ' <span class="text-xs text-slate-400">' + esc(ccName(e.cc)) + '</span>', v: e.amt, sub: sub + (e.via >= 2 ? ': ' + esc(holders.slice(0, 4).join(', ') + (holders.length > 4 ? ' and ' + (holders.length - 4) + ' more' : '')) : ''), plain: e.name + ' ' + pct(e.amt / T * 100) };
     });
-    heads.push(card('What you really own: your top 15 companies', 'Added up across every fund, ETF and direct stock. Percent of your whole portfolio, rupee value alongside.',
+    heads.push(card('What you really own: your top 15 companies', 'Added up across every fund, ETF and direct stock. Percent of your whole portfolio, rupee value alongside.' + over5Text,
       bars(rows, R.list[0] ? R.list[0].amt : 1, 'bg-gradient-to-r from-indigo-500 to-violet-500', function (r) { return pct(r.v / T * 100, 1) + ' <span class="text-xs font-normal text-slate-500">' + inr(r.v) + '</span>'; })));
 
     // duplicates
@@ -434,9 +491,19 @@
 
     // overlap pairs
     if (R.pairs.length) {
-      var pr = R.pairs.slice(0, 6).map(function (p) { return '<tr class="border-t border-slate-100"><td class="py-2 pr-3 text-slate-800">' + esc(p.a) + '<span class="text-slate-400"> and </span>' + esc(p.b) + '</td><td class="py-2 text-right font-semibold whitespace-nowrap ' + (p.o >= 50 ? 'text-red-600' : (p.o >= 25 ? 'text-amber-600' : 'text-emerald-600')) + '">at least ' + pct(p.o, 0) + '</td></tr>'; }).join('');
+      var shown = R.pairs.slice(0, 6);
+      var pr = shown.map(function (p) {
+        var rd = readPair(p, R.equal);
+        return '<div class="border-t border-slate-100 py-3"><div class="flex flex-wrap items-start justify-between gap-2">' +
+          '<div class="text-sm font-semibold text-slate-900 min-w-0 break-words">' + esc(p.a) + '<span class="font-normal text-slate-400"> and </span>' + esc(p.b) + '</div>' +
+          '<div class="whitespace-nowrap text-sm font-semibold text-slate-900">at least ' + pct(p.o, 0) + ' <span class="text-xs font-semibold border rounded-full px-2 py-0.5 ' + rd.tone + '">' + rd.band + '</span></div></div>' +
+          '<p class="text-sm text-slate-600 mt-1 leading-relaxed">' + rd.text + '</p>' +
+          (rd.facts ? '<p class="text-xs text-slate-500 mt-1">' + rd.facts + '</p>' : '') +
+          (p.top.length ? '<p class="text-xs text-slate-500 mt-0.5">Biggest shared: ' + esc(p.top.join(', ')) + '</p>' : '') + '</div>';
+      }).join('');
       heads.push(card('Which of your holdings look most alike', 'Overlap is measured on each fund\'s listed top holdings (the same method as our analyzer), so the real figure can only be higher.',
-        '<table class="w-full text-sm"><tbody>' + pr + '</tbody></table><p class="text-xs text-slate-500 mt-3"><a href="/" class="text-indigo-600 underline">Open the full overlap analyzer</a> to see which companies they share.</p>'));
+        pr + (R.pairs.length > shown.length ? '<p class="text-xs text-slate-500 mt-2">Plus ' + (R.pairs.length - shown.length) + ' more pairs with less overlap.</p>' : '') +
+        '<p class="text-xs text-slate-500 mt-3 border-t border-slate-100 pt-3">Two funds in one category choose from much the same pool of companies, and funds that can invest across company sizes, such as flexi cap, often hold the same large companies as large cap funds. Holding the same company in a different amount is one reason returns can still differ. Overlap shows what two funds own; it does not tell you which will do better and is not a reason to buy or sell anything. <a href="/" class="text-indigo-600 underline">Open the full overlap analyzer</a> to see every shared company.</p>'));
     }
 
     // estate
