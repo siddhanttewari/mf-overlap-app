@@ -591,6 +591,12 @@ def us_cost_calculator_page():
     return send_from_directory("static", "us-investing-cost-calculator.html")
 
 
+@app.route("/switch-cost-calculator")
+@app.route("/switch-cost-calculator/")
+def switch_cost_page():
+    return send_from_directory("static", "switch-cost-calculator.html")
+
+
 @app.route("/xray")
 @app.route("/xray/")
 def xray_page():
