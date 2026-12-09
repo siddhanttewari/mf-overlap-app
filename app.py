@@ -591,6 +591,12 @@ def us_cost_calculator_page():
     return send_from_directory("static", "us-investing-cost-calculator.html")
 
 
+@app.route("/lump-sum-vs-sip-calculator")
+@app.route("/lump-sum-vs-sip-calculator/")
+def lump_sum_vs_sip_page():
+    return send_from_directory("static", "lump-sum-vs-sip-calculator.html")
+
+
 @app.route("/switch-cost-calculator")
 @app.route("/switch-cost-calculator/")
 def switch_cost_page():
