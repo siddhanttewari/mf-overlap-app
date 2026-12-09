@@ -26,7 +26,7 @@
     if (c.backfilled) note += ' NSE launched this index after 2010, so its earlier history is back-calculated by NSE, not live.';
     $('lsDataNote').textContent = note;
   }
-  sel.onchange = syncDates; syncDates();
+  sel.onchange = function () { syncDates(); track('lumpsip_index_changed', { index: sel.value }); }; syncDates();
 
   function chart(r) {
     var W = 720, H = 260, pl = 56, pr = 12, pt = 12, pb = 28, n = r.lumpPath.length;
@@ -101,5 +101,5 @@
   }
 
   $('lsRun').onclick = run;
-  $('lsHor').onchange = function () { var o = opts(); var q = parseInt($('lsHor').value, 10); allDates(q); };
+  $('lsHor').onchange = function () { var o = opts(); var q = parseInt($('lsHor').value, 10); allDates(q); track('lumpsip_horizon_changed', { years: q }); };
 })();
