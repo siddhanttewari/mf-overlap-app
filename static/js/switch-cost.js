@@ -93,12 +93,48 @@
     track('switch_breakeven_calculated', { breakeven_bucket: bucket, has_cost: r.cost > 0 });
   }
 
+  /* ---------- Section 3: rebalancing ---------- */
+  function runRB() {
+    var out = $('rbOut'); out.classList.remove('hidden');
+    var base = { equity: $('rbEq').value, other: $('rbOt').value, targetPct: $('rbTarget').value, equityReturn: $('rbRe').value, otherReturn: $('rbRo').value,
+                 gainSharePct: $('rbGain').value, term: $('rbTerm').value, exemptionUsed: $('scExUsed').value, surchargePct: $('scSur').value };
+    var one = {}; for (var k in base) one[k] = base[k]; one.bandPts = $('rbBand').value;
+    var r = E.rebalance(one);
+    if (!r.ok) { out.innerHTML = '<div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">' + r.error + '</div>'; return; }
+    var h = '<div class="grid sm:grid-cols-3 gap-3">' +
+      card('Equity share now', pct(r.currentPct), 'target ' + pct(r.targetPct)) +
+      card(r.side === 'on' ? 'Already at target' : (r.side === 'over' ? 'Equity above target by' : 'Equity below target by'), r.side === 'on' ? '—' : inr(Math.abs(r.move)), r.side === 'on' ? 'nothing needs to move' : 'amount that would have to move to be exactly on target') +
+      card(r.sell ? 'Tax if you sell that equity' : 'Tax on adding money', r.sell ? inr(r.sell.tax) : '₹0', r.sell ? 'on ' + inr(r.sell.gain) + ' of gain (' + (r.sell.term === 'long' ? 'long-term' : 'short-term') + ')' : 'no sale involved') + '</div>';
+    if (r.newMoney) {
+      h += '<div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900"><div class="font-semibold">Without selling anything</div><p class="mt-1">Adding about <strong>' + inr(r.newMoney.amount) + '</strong> to ' + (r.newMoney.bucket === 'equity' ? 'the equity side' : 'everything else') + ' (and nothing to the other side) would bring the mix back to ' + pct(r.targetPct) + ' equity. No sale means no tax.</p>' +
+        (r.side === 'under' ? '<p class="mt-1 text-xs text-indigo-700">The other way to restore the mix is to sell from the other bucket. That is taxed at your income-tax slab rate for debt funds and differently for other assets, which this page does not work out.</p>' : '') + '</div>';
+    }
+    // frequency table across drift limits
+    var rows = [2, 5, 10].map(function (b) { var q = {}; for (var k in base) q[k] = base[k]; q.bandPts = b; return { b: b, r: E.rebalance(q) }; });
+    h += '<div class="mt-4 text-sm font-semibold text-slate-900">How often a drift limit would be crossed</div><p class="text-xs text-slate-500">Starting exactly on target, at the returns you assumed, with no new money.</p>' +
+      '<div class="mt-2 overflow-x-auto"><table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden"><thead class="bg-slate-100 text-slate-700"><tr>' +
+      ['Drift limit', 'First reached after', 'Resets in 10 years', 'Sold each reset', 'Tax each reset', 'Tax a year'].map(function (t) { return '<th class="text-left px-3 py-2 font-semibold whitespace-nowrap">' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (x) {
+        var d = x.r.ok ? x.r.drift : null;
+        if (!d || d.monthsToBand === null) return '<tr class="border-t border-slate-200 bg-white"><td class="px-3 py-2">' + x.b + ' points</td><td class="px-3 py-2" colspan="5">Not reached at these returns</td></tr>';
+        return '<tr class="border-t border-slate-200 bg-white"><td class="px-3 py-2 whitespace-nowrap">' + x.b + ' points</td><td class="px-3 py-2 whitespace-nowrap">' + ym(d.monthsToBand) + '</td><td class="px-3 py-2">' + (Math.round(d.resetsIn10Years * 10) / 10) + '</td><td class="px-3 py-2 whitespace-nowrap">' + (d.perResetSold ? inr(d.perResetSold) : '—') + '</td><td class="px-3 py-2 whitespace-nowrap">' + (d.perResetTax !== undefined ? inr(d.perResetTax) : '—') + '</td><td class="px-3 py-2 whitespace-nowrap">' + (d.taxPerYear !== undefined ? inr(d.taxPerYear) : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    h += '<div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 space-y-1"><div class="font-semibold text-slate-900">What this assumes</div>' +
+      '<div>Both returns are numbers you chose, not forecasts, and real markets do not move in a straight line, so real drift is lumpier. Change the returns and the table moves a lot: that is the point of showing it.</div>' +
+      '<div>Tax figures treat the sold amount as one lot with the gain share you entered, at the term you picked, on the portfolio as it stands today. Each reset is assumed to have the free amount from section 1 available, which holds when resets are more than a year apart. They ignore tax on the other bucket and exit load.</div>' +
+      '<div>Resetting more often costs more tax if each reset is a sale. Resetting less often lets the mix wander further from your target. Which trade-off suits you is your call; this page does not recommend a frequency.</div></div>';
+    out.innerHTML = h;
+    var first = rows[1].r.ok && rows[1].r.drift ? rows[1].r.drift.monthsToBand : null;
+    track('rebalance_calculated', { side: r.side, drift_bucket: first === null ? 'none' : first <= 12 ? '1y' : first <= 36 ? '1-3y' : first <= 60 ? '3-5y' : '5y+', term: base.term });
+  }
+
   /* ---------- wiring ---------- */
   $('scSaleDate').value = today();
   addRow();
   $('scAdd').onclick = function () { addRow(); };
   $('scRun').onclick = runSell;
   $('beRun').onclick = runBE;
+  $('rbRun').onclick = runRB;
   $('scUseCost').disabled = true;
   $('scUseCost').onclick = function () { if (lastCost !== null) { $('beCost').value = Math.round(lastCost); } };
   $('scUseVal').onclick = function () { var v = 0; readLots().forEach(function (l) { v += +l.value || 0; }); if (v) $('beVal').value = Math.round(v); };

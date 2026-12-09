@@ -105,7 +105,55 @@
       breakevenMonths: cost > 0 ? solve(false) : 0, breakevenMonthsAfterExitTax: cost > 0 ? solve(true) : 0, table: years, grossReturn: g };
   }
 
+  /* Rebalancing between two buckets (equity-oriented fund vs everything else), facts under stated assumptions.
+   * p: {equity, other, targetPct, bandPts, equityReturn, otherReturn, gainSharePct, term ('short'|'long'), exemptionUsed, surchargePct}
+   * Selling equity is taxed here. Selling the other bucket (debt etc.) is taxed at slab rates and is NOT computed. */
+  function rebalance(p) {
+    var E = +p.equity, O = +p.other, t = (+p.targetPct) / 100, band = (+p.bandPts) / 100;
+    var re = ((p.equityReturn === '' || p.equityReturn === undefined) ? 12 : +p.equityReturn) / 100;
+    var ro = ((p.otherReturn === '' || p.otherReturn === undefined) ? 7 : +p.otherReturn) / 100;
+    if (!(E >= 0) || !(O >= 0) || !(E + O > 0)) return { ok: false, error: 'Enter what you hold in both buckets (0 is fine for one of them).' };
+    if (!(t > 0 && t < 1)) return { ok: false, error: 'Target share should be between 1% and 99%.' };
+    if (!(band > 0 && band < 0.5)) return { ok: false, error: 'Drift limit should be between 1 and 49 percentage points.' };
+    var T = E + O, cur = E / T, want = t * T, move = E - want; // move > 0: equity is above target
+    var out = { ok: true, total: T, currentPct: cur * 100, targetPct: t * 100, move: move, side: Math.abs(move) < 1 ? 'on' : (move > 0 ? 'over' : 'under') };
+    // New-money route: add money to the lighter bucket only.
+    if (move > 0) out.newMoney = { bucket: 'other', amount: E / t - T }; else if (move < 0) out.newMoney = { bucket: 'equity', amount: (want - E) / (1 - t) };
+    if (move > 0) {
+      var m = move, g = Math.max(0, Math.min(100, +p.gainSharePct || 0)) / 100, gain = m * g, ex = Math.max(0, RULES.exemption - Math.max(0, +p.exemptionUsed || 0));
+      var taxable = p.term === 'long' ? Math.max(0, gain - ex) : gain, rate = p.term === 'long' ? RULES.ltcgRate : RULES.stcgRate;
+      var base = taxable * rate, sur = base * (Math.max(0, +p.surchargePct || 0) / 100), tax = (base + sur) * (1 + RULES.cess);
+      out.sell = { amount: m, gain: gain, tax: tax, term: p.term === 'long' ? 'long' : 'short' };
+    }
+    // Drift: starting exactly on target, months until the equity share is 'band' away from target (either direction).
+    function monthsToBand(sign) {
+      var tgt = t + sign * band; if (tgt <= 0 || tgt >= 1) return null;
+      for (var mth = 1; mth <= 600; mth++) {
+        var y = mth / 12, e = t * Math.pow(1 + re, y), o = (1 - t) * Math.pow(1 + ro, y), sh = e / (e + o);
+        if (sign > 0 ? sh >= tgt : sh <= tgt) return mth;
+      }
+      return null;
+    }
+    var up = monthsToBand(1), down = monthsToBand(-1), first = null;
+    [up, down].forEach(function (x) { if (x !== null && (first === null || x < first)) first = x; });
+    out.drift = { monthsToBand: first, direction: first === null ? null : (first === up ? 'up' : 'down') };
+    if (first !== null) {
+      var y2 = first / 12, e2 = t * Math.pow(1 + re, y2), o2 = (1 - t) * Math.pow(1 + ro, y2), tot2 = e2 + o2, sh2 = e2 / tot2;
+      out.drift.shareAtBand = sh2 * 100;
+      out.drift.moveFractionOfPortfolio = Math.abs(sh2 - t); // share of the portfolio that must move to get back to target
+      out.drift.resetsIn10Years = 120 / first;
+      if (out.drift.direction === 'up') {
+        var g2 = Math.max(0, Math.min(100, +p.gainSharePct || 0)) / 100, mv = out.drift.moveFractionOfPortfolio * T * Math.pow(1 + (t * re + (1 - t) * ro), y2);
+        var gain2 = mv * g2, ex2 = Math.max(0, RULES.exemption - Math.max(0, +p.exemptionUsed || 0));
+        var tx2 = p.term === 'long' ? Math.max(0, gain2 - ex2) : gain2, b2 = tx2 * (p.term === 'long' ? RULES.ltcgRate : RULES.stcgRate);
+        b2 = b2 * (1 + (Math.max(0, +p.surchargePct || 0) / 100)) * (1 + RULES.cess);
+        out.drift.perResetSold = mv; out.drift.perResetTax = b2; out.drift.taxPerYear = b2 * (12 / first);
+      }
+    }
+    return out;
+  }
+
   var api = { RULES: RULES, parseDate: parseDate, fmtDate: fmtDate, addMonths: addMonths, isLong: isLong, turnsLongOn: turnsLongOn,
-              sellCost: sellCost, waitScenario: waitScenario, breakeven: breakeven };
+              sellCost: sellCost, waitScenario: waitScenario, breakeven: breakeven, rebalance: rebalance };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SwitchCost = api;
 })(typeof window !== 'undefined' ? window : this);
