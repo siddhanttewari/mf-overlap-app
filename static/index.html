@@ -185,12 +185,20 @@
   #schemeSearch:focus { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12), 0 1px 3px rgba(15,23,42,0.06); }
 </style>
 <script defer src="/js/track.js?v=4"></script>
+<style>
+@media (max-width:639px){
+  .oiq-head{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
+  .oiq-nav{flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;gap:18px;padding:2px 24px 4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
+  .oiq-nav::-webkit-scrollbar{display:none}
+  .oiq-nav a{flex:0 0 auto}
+}
+</style>
 </head>
 <body class="text-slate-800">
 
 <!-- ================================ HEADER ================================ -->
 <header class="hero-bg border-b border-slate-200/70 backdrop-blur-sm sticky top-0 z-30 bg-white/85">
-  <div class="max-w-6xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+  <div class="oiq-head max-w-6xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-3 group">
       <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -211,7 +219,7 @@
         <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Smart overlap detection for Indian mutual funds</div>
       </div>
     </a>
-    <div class="flex items-center justify-end flex-wrap gap-x-4 gap-y-1.5">
+    <div class="oiq-nav flex items-center justify-end flex-wrap gap-x-4 gap-y-1.5">
       <a href="/international" class="text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-1.5 rounded-lg hover:shadow-md transition whitespace-nowrap">🌍 International</a>
       <a href="/xray" class="text-sm font-semibold text-indigo-700 hover:text-indigo-900 transition whitespace-nowrap">📊 X-Ray</a>
       <a href="/switch-cost-calculator" class="text-sm font-semibold text-indigo-700 hover:text-indigo-900 transition whitespace-nowrap">💸 Switch cost</a>
