@@ -132,6 +132,43 @@
   $('scSaleDate').value = today();
   addRow();
   $('scAdd').onclick = function () { addRow(); };
+
+  /* ---------- SIP helper: one row per monthly instalment, value split by one steady growth rate ---------- */
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function sipDates(from, to) {
+    var f = new Date(from + 'T00:00:00'), t = new Date(to + 'T00:00:00'), out = [], k = 0, day = f.getDate();
+    while (k < 600) {
+      var y = f.getFullYear(), m = f.getMonth() + k, last = new Date(y, m + 1, 0).getDate(), d = new Date(y, m, Math.min(day, last));
+      if (d > t) break; out.push(d); k++;
+    }
+    return out;
+  }
+  function sipSplit(dates, amt, val, asOf) {
+    var yrs = dates.map(function (d) { return Math.max(0, (asOf - d) / 31557600000); });
+    function tot(g) { var s = 0; for (var i = 0; i < yrs.length; i++) s += amt * Math.exp(g * yrs[i]); return s; }
+    var lo = -3, hi = 3, i; if (val <= tot(lo)) return null;
+    for (i = 0; i < 80; i++) { var mid = (lo + hi) / 2; if (tot(mid) < val) lo = mid; else hi = mid; }
+    var g = (lo + hi) / 2; return { g: g, values: yrs.map(function (y) { return amt * Math.exp(g * y); }) };
+  }
+  $('sipAdd').onclick = function () {
+    var msg = $('sipMsg'), amt = parseFloat($('sipAmt').value), val = parseFloat($('sipVal').value), from = $('sipFrom').value, now = new Date(), to = $('sipTo').value || iso(now);
+    function bad(t) { msg.style.color = '#b45309'; msg.textContent = t; }
+    if (!(amt > 0)) return bad('Enter the amount you invest each month.');
+    if (!from) return bad('Enter the date of the first instalment.');
+    if (!(val > 0)) return bad('Enter what this SIP is worth today.');
+    if (to > iso(now)) to = iso(now);
+    if (to < from) return bad('The last instalment date cannot be before the first.');
+    var ds = sipDates(from, to);
+    if (!ds.length) return bad('No instalments fall between those dates.');
+    if (ds.length > 360) return bad('That is more than 360 instalments. Please enter a shorter period.');
+    var sp = sipSplit(ds, amt, val, now);
+    if (!sp) return bad('The value you entered is too low for these instalments. Please check the amount and dates.');
+    var first = rowsEl.querySelectorAll('.sc-row'); if (first.length === 1 && !first[0].querySelector('.sc-d').value && !first[0].querySelector('.sc-i').value && !first[0].querySelector('.sc-v').value) rowsEl.innerHTML = '';
+    ds.forEach(function (d, i) { addRow(iso(d), String(amt), String(Math.round(sp.values[i]))); });
+    var rate = (Math.exp(sp.g) - 1) * 100;
+    msg.style.color = '#334155'; msg.textContent = ds.length + ' instalments added below (about ' + rate.toFixed(1) + '% a year steady growth assumed to split the value). Now fill in the sale details and press the button.';
+    track('switch_sip_added', { instalments: ds.length });
+  };
   $('scRun').onclick = runSell;
   $('beRun').onclick = runBE;
   $('rbRun').onclick = runRB;
