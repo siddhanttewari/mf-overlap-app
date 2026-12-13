@@ -1,0 +1,523 @@
+{
+ "asOf": "2026-12-11",
+ "priceSource": "NSE closing prices, 11 Dec 2026",
+ "windowStart": "2025-12-12",
+ "quarter": "Q2 FY27 (Jul-Sep 2026)",
+ "reits": [
+  {
+   "slug": "embassy-office-parks-reit",
+   "name": "Embassy Office Parks REIT",
+   "short": "Embassy",
+   "nse": "EMBASSY",
+   "sector": "Office",
+   "listed": "April 2019",
+   "price": 432.05,
+   "priceYearAgo": 439.98,
+   "high52": 462,
+   "low52": 407,
+   "issuePrice": null,
+   "dist": [
+    [
+     "2026-10-30",
+     7.07
+    ],
+    [
+     "2026-08-04",
+     6.31
+    ],
+    [
+     "2026-04-30",
+     6.5
+    ],
+    [
+     "2026-02-11",
+     6.47
+    ],
+    [
+     "2025-11-07",
+     6.51
+    ],
+    [
+     "2025-08-05",
+     5.8
+    ],
+    [
+     "2025-05-02",
+     5.68
+    ],
+    [
+     "2025-01-31",
+     5.9
+    ],
+    [
+     "2024-10-29",
+     5.83
+    ],
+    [
+     "2024-08-02",
+     5.6
+    ],
+    [
+     "2024-05-06",
+     5.22
+    ],
+    [
+     "2024-02-12",
+     5.2
+    ]
+   ],
+   "intro": "India's first listed REIT and the largest office REIT in Asia by area, with business parks led by Bengaluru.",
+   "facts": [
+    "Distribution of ₹670 crore, or ₹7.07 per unit, its highest ever and 9% more than a year earlier",
+    "Revenue up 16% to ₹1,303 crore; net operating income (NOI) up 15% to ₹1,069 crore",
+    "Occupancy 90% by area and 93% by value; leased 1.5 million sq ft, 85% of it to Global Capability Centres",
+    "Net asset value up 18% to ₹524.74 per unit",
+    "Net debt ₹22,389 crore at a 7.33% average cost",
+    "First-half payout ₹13.38 per unit against full-year guidance of ₹27.00 to ₹28.60"
+   ],
+   "split": {
+    "label": "Q2 FY27",
+    "rows": [
+     [
+      "Repayment of SPV debt",
+      6.07
+     ],
+     [
+      "Interest, dividend and other income",
+      1.0
+     ]
+    ],
+    "note": "Embassy's distribution history lists ₹6.07 of the ₹7.07 as repayment of SPV debt. The remaining ₹1.00 is split between interest, dividend and other income; check the distribution notice for the exact breakdown in your tax year."
+   },
+   "sources": [
+    [
+     "Embassy REIT distribution history",
+     "https://www.embassyofficeparks.com/investors/distribution-history"
+    ],
+    [
+     "Q2 FY27 results release",
+     "https://www.uniindia.com/business-wire-india/embassy-reit-declares-highest-ever-quarterly-distribution-of-rs-707-per-unit-leases-15-million-squar/228774"
+    ],
+    [
+     "Q2 FY27 earnings summary (Quartr)",
+     "https://quartr.com/events/embassy-office-parks-reit-embassy-q2-26-27_oftThBAX"
+    ]
+   ],
+   "searchName": "Embassy REIT"
+  },
+  {
+   "slug": "mindspace-business-parks-reit",
+   "name": "Mindspace Business Parks REIT",
+   "short": "Mindspace",
+   "nse": "MINDSPACE",
+   "sector": "Office",
+   "listed": "August 2020",
+   "price": 500.11,
+   "priceYearAgo": 480.3,
+   "high52": 525.5,
+   "low52": 441.01,
+   "issuePrice": null,
+   "dist": [
+    [
+     "2026-11-05",
+     6.67
+    ],
+    [
+     "2026-08-07",
+     6.67
+    ],
+    [
+     "2026-05-05",
+     6.64
+    ],
+    [
+     "2026-01-30",
+     5.83
+    ],
+    [
+     "2025-11-07",
+     5.83
+    ],
+    [
+     "2025-08-07",
+     5.79
+    ],
+    [
+     "2025-05-06",
+     6.44
+    ],
+    [
+     "2025-01-29",
+     5.32
+    ],
+    [
+     "2024-10-30",
+     5.15
+    ],
+    [
+     "2024-08-02",
+     5.04
+    ],
+    [
+     "2024-05-09",
+     4.77
+    ],
+    [
+     "2024-02-06",
+     4.8
+    ]
+   ],
+   "intro": "Sponsored by K Raheja Corp and Blackstone, with business parks in Mumbai, Hyderabad, Pune and Chennai.",
+   "facts": [
+    "Distribution of about ₹441.5 crore, or ₹6.67 per unit, the same as Q1 and 14.4% more than a year earlier",
+    "NOI up 31.9% to ₹836.1 crore, helped by acquisitions",
+    "Committed occupancy 96.1% like-for-like and 92.3% across the whole portfolio",
+    "Leased 1.6 million sq ft and re-leased space at rents 24% above the old ones",
+    "Net debt ₹16,066 crore, 29.1% of market value, the highest leverage of the six"
+   ],
+   "split": {
+    "label": "Q1 FY27 (latest split we could verify)",
+    "rows": [
+     [
+      "Dividend",
+      3.34
+     ],
+     [
+      "Repayment of HoldCo/SPV debt",
+      3.33
+     ]
+    ],
+    "note": "Mindspace's Q1 FY27 board outcome split the ₹6.67 almost exactly in half between dividend and debt repayment. Its Q2 split was not in the material we read."
+   },
+   "sources": [
+    [
+     "Q1 FY27 board outcome (NSE)",
+     "https://nsearchives.nseindia.com/corporate/MINDSPACE_05082026183348_BMOutcomeAugust052026signed.pdf"
+    ],
+    [
+     "Q2 FY27 results summary",
+     "https://www.multibagg.ai/market-pulse/articles/mindspace-reit-q2-noi-growth-ppt-cmw000xoy008y2vpel901mnmb"
+    ]
+   ],
+   "searchName": "Mindspace REIT"
+  },
+  {
+   "slug": "brookfield-india-reit",
+   "name": "Brookfield India Real Estate Trust",
+   "short": "Brookfield",
+   "nse": "BIRET",
+   "sector": "Office",
+   "listed": "February 2021",
+   "price": 314.27,
+   "priceYearAgo": 333.27,
+   "high52": 375.69,
+   "low52": 300,
+   "issuePrice": null,
+   "dist": [
+    [
+     "2026-11-05",
+     5.7
+    ],
+    [
+     "2026-08-13",
+     5.6
+    ],
+    [
+     "2026-05-14",
+     5.5
+    ],
+    [
+     "2026-02-03",
+     5.4
+    ],
+    [
+     "2025-11-07",
+     5.25
+    ],
+    [
+     "2025-08-06",
+     5.25
+    ],
+    [
+     "2025-05-08",
+     5.25
+    ],
+    [
+     "2025-02-04",
+     4.9
+    ],
+    [
+     "2024-11-08",
+     4.6
+    ],
+    [
+     "2024-08-14",
+     4.5
+    ],
+    [
+     "2024-05-24",
+     4.75
+    ],
+    [
+     "2024-02-20",
+     4.75
+    ]
+   ],
+   "intro": "Sponsored by Brookfield Asset Management, with office campuses in Mumbai, Gurugram, Noida, Kolkata and Bengaluru.",
+   "facts": [
+    "Distribution of ₹5.70 per unit, up from ₹5.60 in Q1 and ₹5.25 a year earlier",
+    "NOI up 50.6% to ₹767 crore, but ₹218 crore of that increase came from acquiring the Ecoworld campus in Bengaluru",
+    "Signed 1.6 million sq ft of leases at a 16% re-leasing spread",
+    "Dividend share of the payout rose to 30% (₹1.72 per unit)"
+   ],
+   "split": {
+    "label": "Q2 FY27",
+    "rows": [
+     [
+      "Dividend",
+      1.72
+     ],
+     [
+      "Interest, debt repayment and other",
+      3.98
+     ]
+    ],
+    "note": "Brookfield said 30% of its Q2 payout (₹1.72 a unit) was dividend. The rest is interest, repayment of debt and other income; see its distribution notice for the exact mix."
+   },
+   "sources": [
+    [
+     "Q2 FY27 investor presentation summary",
+     "https://www.multibagg.ai/market-pulse/articles/brookfield-india-reit-noi-consolidation-ppt-cmvzmqyi2003g2vpegw9ub14g"
+    ]
+   ],
+   "searchName": "Brookfield India REIT"
+  },
+  {
+   "slug": "nexus-select-trust",
+   "name": "Nexus Select Trust",
+   "short": "Nexus Select",
+   "nse": "NXST",
+   "sector": "Retail (shopping malls)",
+   "listed": "May 2023",
+   "price": 161.81,
+   "priceYearAgo": 160.46,
+   "high52": 191.9,
+   "low52": 150,
+   "issuePrice": null,
+   "dist": [
+    [
+     "2026-11-06",
+     2.367
+    ],
+    [
+     "2026-08-06",
+     2.442
+    ],
+    [
+     "2026-05-15",
+     2.286
+    ],
+    [
+     "2026-02-05",
+     2.367
+    ],
+    [
+     "2025-11-10",
+     2.198
+    ],
+    [
+     "2025-08-04",
+     2.23
+    ],
+    [
+     "2025-05-16",
+     2.0
+    ],
+    [
+     "2025-02-07",
+     2.196
+    ],
+    [
+     "2024-11-21",
+     2.007
+    ],
+    [
+     "2024-08-07",
+     2.15
+    ],
+    [
+     "2024-05-17",
+     2.09
+    ],
+    [
+     "2024-02-14",
+     2.0
+    ]
+   ],
+   "intro": "India's only listed retail REIT, owning shopping malls across major cities. It follows consumer spending rather than office leasing.",
+   "facts": [
+    "Distribution of ₹359 crore, or ₹2.367 per unit, up 8% on a year earlier but below Q1's ₹2.442",
+    "Paid out 100% of distributable cash for the 13th quarter running",
+    "NOI up 8% to ₹504 crore; consumption at its malls up 13%",
+    "Re-leased space at rents 25% higher than before",
+    "Net debt ₹5,653 crore at a 7.2% average cost, with interest covered 4.2 times; NAV ₹171.70 per unit"
+   ],
+   "split": {
+    "label": "Q2 FY27",
+    "rows": [
+     [
+      "Dividend",
+      1.051
+     ],
+     [
+      "Interest, debt repayment and other",
+      1.316
+     ]
+    ],
+    "note": "Nexus's Q2 board outcome lists ₹1.051 a unit as dividend. The rest is interest, repayment of SPV debt and other income; see its distribution notice for the exact mix."
+   },
+   "sources": [
+    [
+     "Q2 FY27 board outcome (NSE)",
+     "https://nsearchives.nseindia.com/corporate/NXST_03112026154628_NXST_Outcome.pdf"
+    ],
+    [
+     "Q2 FY27 results release",
+     "https://www.franchiseindia.com/insights/en/news/nexus-select-trust-reports-record-noi-and-distribution-in-h1-fy27.600034"
+    ],
+    [
+     "Q2 FY27 earnings summary (Quartr)",
+     "https://quartr.com/events/nexus-select-trust-nxst-q2-26-27_FMqWFKQf"
+    ]
+   ],
+   "searchName": "Nexus Select Trust"
+  },
+  {
+   "slug": "knowledge-realty-trust",
+   "name": "Knowledge Realty Trust",
+   "short": "Knowledge Realty",
+   "nse": "KRT",
+   "sector": "Office",
+   "listed": "August 2025",
+   "price": 111.98,
+   "priceYearAgo": 127.99,
+   "high52": 128.65,
+   "low52": 107.8,
+   "issuePrice": null,
+   "dist": [
+    [
+     "2026-11-06",
+     1.723
+    ],
+    [
+     "2026-07-31",
+     1.695
+    ],
+    [
+     "2026-05-15",
+     1.616
+    ],
+    [
+     "2026-02-10",
+     1.568
+    ],
+    [
+     "2025-11-13",
+     1.556
+    ]
+   ],
+   "intro": "Sponsored by Sattva and Blackstone, with 29 Grade A office assets across six cities, the most spread out of the office REITs.",
+   "facts": [
+    "Distribution of ₹764 crore, or ₹1.723 per unit, 11% more than a year earlier",
+    "Revenue up 13% to ₹1,272.5 crore; NOI up 15% to ₹1,140 crore",
+    "Committed occupancy 93% by area and 94% by value; average remaining lease 7.7 years",
+    "Net asset value ₹126.55 per unit"
+   ],
+   "split": {
+    "label": "Q2 FY27",
+    "rows": [
+     [
+      "Dividend",
+      0.919
+     ],
+     [
+      "Interest",
+      0.318
+     ],
+     [
+      "Repayment of debt",
+      0.484
+     ],
+     [
+      "Other income",
+      0.002
+     ]
+    ],
+    "note": "From KRT's Q2 FY27 board outcome filed with NSE."
+   },
+   "sources": [
+    [
+     "Q2 FY27 board outcome (NSE)",
+     "https://nsearchives.nseindia.com/corporate/KRT_03112026140451_KRT_Outcome.pdf"
+    ],
+    [
+     "Q2 FY27 earnings summary (Quartr)",
+     "https://quartr.com/companies/knowledge-realty-trust_24308"
+    ]
+   ],
+   "searchName": "Knowledge Realty Trust"
+  },
+  {
+   "slug": "bagmane-prime-office-reit",
+   "name": "Bagmane Prime Office REIT",
+   "short": "Bagmane",
+   "nse": "BAGMANE",
+   "sector": "Office (Bengaluru only)",
+   "listed": "May 2026",
+   "price": 107.81,
+   "priceYearAgo": null,
+   "high52": 111.94,
+   "low52": 102.25,
+   "issuePrice": 100,
+   "dist": [
+    [
+     "2026-11-05",
+     1.55
+    ],
+    [
+     "2026-08-14",
+     1.5
+    ]
+   ],
+   "intro": "The newest REIT, listed on 14 May 2026 at ₹100 a unit, with six business parks all in Bengaluru.",
+   "facts": [
+    "Distribution of ₹527 crore, or ₹1.55 per unit, up from ₹1.50 in its first quarter",
+    "79% of the Q2 payout was dividend, the tax-free part for unitholders",
+    "NOI ₹684 crore at an 89% margin",
+    "Committed occupancy 99%; leased 1.2 million sq ft, 96% of it to Global Capability Centres"
+   ],
+   "split": {
+    "label": "Q2 FY27",
+    "rows": [
+     [
+      "Dividend (79%)",
+      1.22
+     ],
+     [
+      "Interest, debt repayment and other (21%)",
+      0.33
+     ]
+    ],
+    "note": "Bagmane said 79% of its Q2 payout was dividend; the split shown is rounded from that percentage."
+   },
+   "sources": [
+    [
+     "Q2 FY27 earnings call summary",
+     "https://www.multibagg.ai/market-pulse/articles/bagmane-prime-office-reit-fy30-concall-cmw648uc000982bnxk7x4dy6t"
+    ]
+   ],
+   "searchName": "Bagmane REIT"
+  }
+ ],
+ "yearAgoSource": "NSE closing prices, 11 Dec 2025"
+}

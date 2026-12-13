@@ -21,7 +21,7 @@ import json
 import os
 import time
 from threading import Lock
-from flask import Flask, jsonify, send_from_directory, request, redirect
+from flask import Flask, jsonify, send_from_directory, request, redirect, abort
 from flask_cors import CORS
 
 from snapshot import SNAPSHOT_SCHEMES, SNAPSHOT_DATE
@@ -359,6 +359,20 @@ def gift_city_hub():
 @app.route("/reits/")
 def reits_hub():
     return send_from_directory("static", "reits.html")
+
+REIT_PAGES = {"embassy-office-parks-reit", "mindspace-business-parks-reit", "brookfield-india-reit",
+              "nexus-select-trust", "knowledge-realty-trust", "bagmane-prime-office-reit", "yields"}
+
+@app.route("/reits/<slug>")
+@app.route("/reits/<slug>/")
+def reit_page(slug):
+    if slug not in REIT_PAGES:
+        abort(404)
+    return send_from_directory("static/reits", slug + ".html")
+
+@app.route("/reit-yield-tracker")
+def reit_yield_alias():
+    return redirect("/reits/yields", code=301)
 
 @app.route("/privacy")
 @app.route("/privacy/")
