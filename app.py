@@ -361,7 +361,7 @@ def reits_hub():
     return send_from_directory("static", "reits.html")
 
 REIT_PAGES = {"embassy-office-parks-reit", "mindspace-business-parks-reit", "brookfield-india-reit",
-              "nexus-select-trust", "knowledge-realty-trust", "bagmane-prime-office-reit", "yields"}
+              "nexus-select-trust", "knowledge-realty-trust", "bagmane-prime-office-reit", "yields", "income-calculator"}
 
 @app.route("/reits/<slug>")
 @app.route("/reits/<slug>/")
@@ -597,6 +597,17 @@ def api_data_quality():
 def overlap_checker_page():
     # Consolidated into the homepage, which hosts the actual tool (Dec 2026)
     return redirect("/", code=301)
+
+
+@app.route("/fund-overlap")
+@app.route("/fund-overlap/")
+def fund_overlap_hub():
+    return send_from_directory("static", "fund-overlap.html")
+
+
+@app.route("/fund-overlap/<slug>")
+def fund_overlap_page(slug):
+    return send_from_directory("static/fund-overlap", f"{slug}.html")
 
 
 @app.route("/us-investing-cost-calculator")
