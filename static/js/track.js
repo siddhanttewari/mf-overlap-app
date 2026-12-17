@@ -13,7 +13,8 @@
   var pageType = path === '/' ? 'home'
     : path === '/blog' ? 'blog_index'
     : slug ? 'blog_post'
-    : (path === '/xray' || path === '/us-investing-cost-calculator' || path === '/switch-cost-calculator' || path === '/lump-sum-vs-sip-calculator') ? 'tool'
+    : (path === '/xray' || path === '/us-investing-cost-calculator' || path === '/switch-cost-calculator' || path === '/lump-sum-vs-sip-calculator' || path === '/reits/income-calculator') ? 'tool'
+    : (path === '/fund-overlap' || path.indexOf('/fund-overlap/') === 0) ? 'fund_overlap'
     : (path === '/learn' || path.indexOf('/learn/') === 0) ? 'learn'
     : /^\/(international|sif|gift-city|reits)$/.test(path) ? 'hub' : 'other';
 
@@ -22,6 +23,7 @@
     if (path === '/xray') return 'xray';
     if (path === '/switch-cost-calculator') return 'switch-cost';
     if (path === '/lump-sum-vs-sip-calculator') return 'lump-sip';
+    if (path === '/fund-overlap' || path.indexOf('/fund-overlap/') === 0) return 'fund-overlap';
     if (path === '/learn' || path.indexOf('/learn/') === 0) return 'learn';
     if (/gift|lrs/.test(p)) return 'gift-city';
     if (/sif|long-short/.test(p)) return 'sif';
@@ -108,7 +110,7 @@
       var d = u.pathname.replace(/\/+$/, '') || '/';
       var sec = sectionOf(a);
       var logoLink = d === '/' && !u.search && !u.hash && (sec === 'header' || sec === 'footer');   // brand/logo link is navigation, not a CTA
-      var type = logoLink ? 'home' : d === '/' ? 'analyzer' : (d === '/xray' || d === '/switch-cost-calculator' || d === '/lump-sum-vs-sip-calculator') ? 'tool' : (d === '/learn' || d.indexOf('/learn/') === 0) ? 'learn' : /^\/(international|sif|gift-city|reits)$/.test(d) ? 'hub' : d.indexOf('/blog') === 0 ? 'blog' : 'other';
+      var type = logoLink ? 'home' : d === '/' ? 'analyzer' : (d === '/fund-overlap' || d.indexOf('/fund-overlap/') === 0) ? 'fund_overlap' : (d === '/xray' || d === '/switch-cost-calculator' || d === '/lump-sum-vs-sip-calculator' || d === '/reits/income-calculator') ? 'tool' : (d === '/learn' || d.indexOf('/learn/') === 0) ? 'learn' : /^\/(international|sif|gift-city|reits)$/.test(d) ? 'hub' : d.indexOf('/blog') === 0 ? 'blog' : 'other';
       var params = { link_url: clip(dest, 100), link_text: text, link_type: type, section: sec };
       ev('internal_link_click', params);
       if (type === 'analyzer') ev('analyzer_cta_click', params);
