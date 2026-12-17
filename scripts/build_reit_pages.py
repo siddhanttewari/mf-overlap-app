@@ -171,7 +171,7 @@ def reit_page(r):
   {faq_html}
 
   <h2 class="rh2">Keep reading</h2>
-  <ul class="rul"><li><a class="rl" href="/reits/yields">REIT yields today: all six compared</a></li><li><a class="rl" href="/blog/comparing-india-reits">India's 6 REITs compared on Q2 FY27 results</a></li><li><a class="rl" href="/blog/reit-taxation-guide">How REIT payouts are taxed</a></li><li><a class="rl" href="/blog/reit-portfolio-allocation">How much of your portfolio to put in REITs</a></li>{''.join(f'<li><a class="rl" href="/reits/{x["slug"]}">{e(x["name"])}</a></li>' for x in others)}</ul>
+  <ul class="rul"><li><a class="rl" href="/reits/income-calculator">REIT income calculator: what your money earns after tax</a></li><li><a class="rl" href="/reits/yields">REIT yields today: all six compared</a></li><li><a class="rl" href="/blog/comparing-india-reits">India's 6 REITs compared on Q2 FY27 results</a></li><li><a class="rl" href="/blog/reit-taxation-guide">How REIT payouts are taxed</a></li><li><a class="rl" href="/blog/reit-portfolio-allocation">How much of your portfolio to put in REITs</a></li>{''.join(f'<li><a class="rl" href="/reits/{x["slug"]}">{e(x["name"])}</a></li>' for x in others)}</ul>
   <h2 class="rh2" style="font-size:16px">Sources</h2>
   <ul class="rul" style="font-size:13px">{src}</ul>
   {DISCLAIMER}
@@ -236,6 +236,7 @@ def yields_page():
   <p class="text-lg text-slate-600 mb-4">All six listed REITs side by side: what each pays, what that means as a yield at today's price, and what investors actually earned over the past year.</p>
   <div class="bg-slate-50 border-l-4 border-indigo-500 p-4 my-5 text-sm rounded"><p class="font-semibold text-indigo-900 mb-1">📊 Direct answer</p><p class="text-slate-700 m-0">{e(answer)}</p></div>
   {peer_table()}
+  <div class="rhero"><p><b>How much would you earn?</b> Enter an amount and your tax slab to see each REIT's income after tax, next to a bank FD. <a href="/reits/income-calculator" style="color:#fff;text-decoration:underline;font-weight:700">Open the REIT income calculator →</a></p></div>
   <h2 class="rh2">How to read this table</h2>
   <ul class="rul">
     <li><strong>Yield: latest × 4</strong> takes the most recent quarterly payout, multiplies it by four and divides by today's price. It shows what you would earn if payouts stay where they are.</li>
@@ -248,7 +249,7 @@ def yields_page():
   <h2 class="rh2">Questions people ask</h2>
   {''.join(f'<details class="rf"><summary>{e(q)}</summary><div>{e(a)}</div></details>' for q,a in faqs)}
   <h2 class="rh2">Keep reading</h2>
-  <ul class="rul"><li><a class="rl" href="/blog/comparing-india-reits">India's 6 REITs compared on Q2 FY27 results</a></li><li><a class="rl" href="/blog/reit-taxation-guide">How REIT payouts are taxed</a></li><li><a class="rl" href="/blog/reit-vs-invit">REIT vs InvIT</a></li><li><a class="rl" href="/blog/sm-reits-explained">SM REITs explained</a></li></ul>
+  <ul class="rul"><li><a class="rl" href="/reits/income-calculator">REIT income calculator: what your money earns after tax</a></li><li><a class="rl" href="/blog/comparing-india-reits">India's 6 REITs compared on Q2 FY27 results</a></li><li><a class="rl" href="/blog/reit-taxation-guide">How REIT payouts are taxed</a></li><li><a class="rl" href="/blog/reit-vs-invit">REIT vs InvIT</a></li><li><a class="rl" href="/blog/sm-reits-explained">SM REITs explained</a></li></ul>
   {DISCLAIMER}
 </main>
 {FOOTER}
