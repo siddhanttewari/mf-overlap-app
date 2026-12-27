@@ -1,8 +1,7 @@
 name: Monthly Holdings Update
 
 on:
-  schedule:
-    - cron: '30 3 10 * *'
+  # Scheduled runs turned off on 2026-12-27: holdings now come from Tickertape via scripts/tt_pipeline.py.
   workflow_dispatch:
     inputs:
       snapshot_only:
