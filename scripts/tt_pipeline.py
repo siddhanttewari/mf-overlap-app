@@ -23,10 +23,11 @@ HOLD = os.path.join(DATA, 'holdings')
 FUNDS = os.path.join(DATA, 'funds.json')
 TODAY = datetime.date.today().isoformat()
 
-# Categories we do not compare: arbitrage funds hold hedged positions, SIFs carry short books,
-# conservative hybrids are mostly debt, fund-of-funds hold other funds.
-SKIP_SUBSECTORS = {'Arbitrage Fund', 'Conservative Hybrid Fund', 'Long,Short Fund', 'Ex,Top 100 Long,Short Fund',
-                   'Sector Rotation Long,Short Fund', 'Active Asset Allocator Long,Short Fund'}
+# Categories we do not compare: arbitrage funds hold hedged positions, conservative hybrids are
+# mostly debt, fund-of-funds hold other funds.
+SKIP_SUBSECTORS = {'Arbitrage Fund', 'Conservative Hybrid Fund'}
+# SIFs are included (their long book is compared; short positions through derivatives are not shown).
+SIF_SUBSECTORS = {'Long,Short Fund', 'Ex,Top 100 Long,Short Fund', 'Sector Rotation Long,Short Fund', 'Active Asset Allocator Long,Short Fund'}
 MAX_DOMESTIC = 999          # domestic fund ids run -1..-999; international funds use -1000 and below
 
 AMC_BRANDS = [  # (substring of Tickertape AMC name, brand used on the site)
@@ -46,7 +47,7 @@ AMC_BRANDS = [  # (substring of Tickertape AMC name, brand used on the site)
     ('Choice', 'Choice Mutual Fund'), ('Abakkus', 'Abakkus Mutual Fund'),
     ('AlphaGrep', 'AlphaGrep Mutual Fund'), ('Wealth Company', 'The Wealth Company Mutual Fund'),
 ]
-NAME_EXPAND = [(r'^ICICI Pru\b', 'ICICI Prudential'), (r'^ABSL\b', 'Aditya Birla Sun Life'), (r'^WOC\b', 'WhiteOak Capital'),
+NAME_EXPAND = [(r'^Qsif\b', 'qSIF'), (r'\bLong Short\b', 'Long-Short'), (r'^ICICI Pru\b', 'ICICI Prudential'), (r'^ABSL\b', 'Aditya Birla Sun Life'), (r'^WOC\b', 'WhiteOak Capital'),
                (r'^TRUSTMF\b', 'Trust MF'), (r'\bIDCW\b', 'IDCW')]
 
 
@@ -64,6 +65,7 @@ def save(path, obj):
 
 
 def brand(amc):
+    amc = re.sub(r'\s*-\s*SIF$', '', amc or '')
     for k, v in AMC_BRANDS:
         if k.lower() in (amc or '').lower():
             return v
@@ -76,8 +78,17 @@ def site_name(n):
     return re.sub(r'\s+', ' ', n).strip()
 
 
-def category(sub):
+def is_sif(f):
+    return f.get('subsector') in SIF_SUBSECTORS or 'SIF' in (f.get('amc') or '')
+
+
+def category(sub, f=None):
     s = sub or ''
+    if f is not None and is_sif(f):
+        if s.startswith('Ex,Top 100'): return 'SIF: Equity Ex-Top 100 Long-Short'
+        if s.startswith('Sector Rotation'): return 'SIF: Sector Rotation Long-Short'
+        if s.startswith('Active Asset Allocator'): return 'SIF: Active Asset Allocator Long-Short'
+        return 'SIF: ' + ('Hybrid' if f.get('sector') == 'Hybrid' else 'Equity') + ' Long-Short'
     if s.startswith('Sectoral'):
         return 'Sectoral/Thematic'
     if s.startswith('Thematic'):
@@ -101,9 +112,11 @@ def cmd_add_funds(files):
             funds[r['mfId']] = {'name': r.get('name') or m.get('name'), 'sector': m.get('sector') or r.get('sector'),
                                 'subsector': m.get('subsector'), 'amc': m.get('amc'), 'aum': round(m.get('aum') or 0, 2),
                                 'listed': funds.get(r['mfId'], {}).get('listed', TODAY)}
-        if d.get('count'):
-            funds.setdefault('_meta', {})['screener_count'] = int(d['count'])
-            funds['_meta']['listed_on'] = TODAY
+        if d.get('count') and int(d['count']) >= funds.get('_meta', {}).get('screener_count', 0):
+            funds.setdefault('_meta', {})['screener_count'] = int(d['count'])   # the full equity+hybrid query, not a sub-list
+    meta = funds.setdefault('_meta', {})
+    if len([k for k in funds if not k.startswith('_')]) >= meta.get('screener_count', 10**9):
+        meta['listed_on'] = TODAY
     save(FUNDS, funds)
     print(f'funds.json: {n0} -> {len(funds)} entries')
 
@@ -138,7 +151,7 @@ def cmd_next(n):
     pool = [(k, v) for k, v in funds.items() if comparable(k, v)]
     pool.sort(key=lambda kv: -kv[1].get('aum', 0))
     pool = pool[:MAX_DOMESTIC]
-    missing = [k for k, _ in pool if k not in have]
+    missing = [k for k, v in pool if k not in have and is_sif(v)] + [k for k, v in pool if k not in have and not is_sif(v)]
     stale = sorted([k for k, _ in pool if k in have], key=lambda k: have[k])
     stale = [k for k in stale if (datetime.date.today() - datetime.date.fromisoformat(have[k])).days >= 25]
     print('\n'.join((missing + stale)[:n]))
@@ -216,7 +229,7 @@ def cmd_build():
             hold[nm] = round(hold.get(nm, 0) + w, 2)
         m = datetime.date.fromisoformat(h['fetched']).strftime('%b %Y')
         month = max(month or m, m, key=lambda x: datetime.datetime.strptime(x, '%b %Y'))
-        out[fid] = {'family_id': fid, 'name': site_name(f['name']), 'category': category(f.get('subsector')),
+        out[fid] = {'family_id': fid, 'name': site_name(f['name']), 'category': category(f.get('subsector'), f),
                     'amc': brand(f.get('amc')), 'month': m, 'holdings': hold, 'source': 'tickertape', 'mfId': mfid}
     tt = sum(1 for v in out.values() if v.get('source') == 'tickertape')
     lines = ['"""', f'snapshot.py — {len(out)} Indian funds ({tt} with full holdings from Tickertape, the rest from the older Groww scrape).',
