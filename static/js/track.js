@@ -13,7 +13,7 @@
   var pageType = path === '/' ? 'home'
     : path === '/blog' ? 'blog_index'
     : slug ? 'blog_post'
-    : (path === '/xray' || path === '/us-investing-cost-calculator' || path === '/switch-cost-calculator' || path === '/lump-sum-vs-sip-calculator' || path === '/reits/income-calculator') ? 'tool'
+    : (path === '/xray' || path === '/us-investing-cost-calculator' || path === '/switch-cost-calculator' || path === '/lump-sum-vs-sip-calculator' || path === '/reits/income-calculator' || path === '/sif-screener' || path === '/stocks' || path.indexOf('/stocks/') === 0) ? 'tool'
     : (path === '/fund-overlap' || path.indexOf('/fund-overlap/') === 0) ? 'fund_overlap'
     : (path === '/learn' || path.indexOf('/learn/') === 0) ? 'learn'
     : /^\/(international|sif|gift-city|reits)$/.test(path) ? 'hub' : 'other';

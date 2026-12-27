@@ -44,6 +44,7 @@ AMC_BRANDS = [  # (substring of Tickertape AMC name, brand used on the site)
     ('Old Bridge', 'Old Bridge Mutual Fund'), ('360 ONE', '360 ONE Mutual Fund'), ('Taurus', 'Taurus Mutual Fund'), ('IDBI', 'IDBI Mutual Fund'),
     ('Unifi', 'Unifi Mutual Fund'), ('Angel One', 'Angel One Mutual Fund'), ('Jio', 'Jio BlackRock Mutual Fund'), ('Capitalmind', 'Capitalmind Mutual Fund'),
     ('Choice', 'Choice Mutual Fund'), ('Abakkus', 'Abakkus Mutual Fund'),
+    ('AlphaGrep', 'AlphaGrep Mutual Fund'), ('Wealth Company', 'The Wealth Company Mutual Fund'),
 ]
 NAME_EXPAND = [(r'^ICICI Pru\b', 'ICICI Prudential'), (r'^ABSL\b', 'Aditya Birla Sun Life'), (r'^WOC\b', 'WhiteOak Capital'),
                (r'^TRUSTMF\b', 'Trust MF'), (r'\bIDCW\b', 'IDCW')]

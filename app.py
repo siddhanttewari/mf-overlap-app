@@ -628,6 +628,12 @@ def switch_cost_page():
     return send_from_directory("static", "switch-cost-calculator.html")
 
 
+@app.route("/sif-screener")
+@app.route("/sif-screener/")
+def sif_screener_page():
+    return send_from_directory("static", "sif-screener.html")
+
+
 @app.route("/xray")
 @app.route("/xray/")
 def xray_page():
