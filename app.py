@@ -628,6 +628,20 @@ def switch_cost_page():
     return send_from_directory("static", "switch-cost-calculator.html")
 
 
+@app.route("/stocks")
+@app.route("/stocks/")
+def stocks_hub():
+    return send_from_directory("static", "stocks.html")
+
+
+@app.route("/stocks/<slug>")
+@app.route("/stocks/<slug>/")
+def stock_page(slug):
+    if not re.fullmatch(r"[a-z0-9-]+", slug) or not os.path.exists(os.path.join(app.static_folder, "stocks", slug + ".html")):
+        abort(404)
+    return send_from_directory("static/stocks", slug + ".html")
+
+
 @app.route("/sif-screener")
 @app.route("/sif-screener/")
 def sif_screener_page():
