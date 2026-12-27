@@ -69,17 +69,34 @@ def amc_of(fid, s):
     return AMC_FIX.get(fid, s['amc'].replace(' Mutual Fund', ''))
 
 
+# Funds with full Tickertape portfolios (source == 'tickertape') get a page from their own category.
+TT_CAT = {'Large Cap': 'Large Cap', 'Large & Mid Cap': 'Large & Mid Cap', 'Mid Cap': 'Mid Cap', 'Small Cap': 'Small Cap',
+          'Flexi Cap': 'Flexi Cap', 'Multi Cap': 'Multi Cap', 'ELSS': 'ELSS (Tax Saver)', 'Focused': 'Focused', 'Value': 'Value',
+          'Contra': 'Value', 'Dividend Yield': 'Dividend Yield', 'Sectoral/Thematic': 'Sectoral / Thematic', 'Thematic': 'Sectoral / Thematic',
+          'Balanced Advantage': 'Balanced Advantage', 'Dynamic Asset Allocation': 'Balanced Advantage', 'Equity Savings': 'Equity Savings',
+          'Aggressive Hybrid': 'Aggressive Hybrid', 'Multi Asset Allocation': 'Multi Asset', 'Balanced Hybrid': 'Aggressive Hybrid'}
+if 'Multi Asset' not in CAT_ORDER:
+    CAT_ORDER.append('Multi Asset')
+
 F = {}
 for fid, s in S.items():
-    if fid in EXCLUDE or fid not in CAT_OF:
+    tt = s.get('source') == 'tickertape'
+    if fid in EXCLUDE or not (fid in CAT_OF or (tt and s.get('category') in TT_CAT)):
         continue
     raw = s['holdings']; c, dropped = clean_holdings(raw.items())
+    if tt:
+        if len(c) < 10:
+            continue
+        F[fid] = dict(id=fid, name=nice_name(fid, s), amc=amc_of(fid, s), cat=TT_CAT[s['category']], h=c, cov=sum(c.values()),
+                      db_cat=s['category'], db_amc=s['amc'], full=True)
+        F[fid]['slug'] = slugify(F[fid]['name'])
+        continue
     dec = sum(1 for v in raw.values() if abs(v * 10 - round(v * 10)) > 1e-6) / max(1, len(raw))
     if not (dropped or dec >= 0.3):       # hand-entered, skip
         continue
     if len(c) < 10 or sum(c.values()) < 20:
         continue
-    F[fid] = dict(id=fid, name=nice_name(fid, s), amc=amc_of(fid, s), cat=CAT_OF[fid], h=c, cov=sum(c.values()), db_cat=s['category'], db_amc=s['amc'])
+    F[fid] = dict(id=fid, name=nice_name(fid, s), amc=amc_of(fid, s), cat=CAT_OF[fid], h=c, cov=sum(c.values()), db_cat=s['category'], db_amc=s['amc'], full=False)
     F[fid]['slug'] = slugify(F[fid]['name'])
 slugs = [f['slug'] for f in F.values()]
 assert len(slugs) == len(set(slugs)), [x for x in slugs if slugs.count(x) > 1]
@@ -168,7 +185,7 @@ def page_for(a):
      (f"Is overlap between {name} and another fund a problem?",
       "Not by itself. Overlap only tells you how much two funds hold the same companies. If you hold both, a high number means you are less diversified than two funds suggest, and a fall in the shared stocks would hit both. It is not a verdict on a fund and not a recommendation to buy, sell or switch."),
      ("How current is this data, and what is missing?",
-      f"The holdings are the latest we have ({MONTH}). We hold each fund's top holdings, which cover about {f['cov']:.0f}% of {name}, so smaller holdings are not counted and every overlap figure is a floor. Funds shown are the {M} funds for which we currently hold up-to-date holdings, so a fund missing from the list is not necessarily different from {name}."),
+      (f"The holdings are the latest we have ({MONTH}). We have {name}'s full disclosed share portfolio ({f['cov']:.0f}% of the fund is in shares; the rest is bonds, cash or other assets). Some other funds are still loaded with their top holdings only, so overlap with those is a floor." if f.get('full') else f"The holdings are the latest we have ({MONTH}). We hold each fund's top holdings, which cover about {f['cov']:.0f}% of {name}, so smaller holdings are not counted and every overlap figure is a floor.") + f" Funds shown are the {M} funds for which we currently hold up-to-date holdings, so a fund missing from the list is not necessarily different from {name}."),
     ]
     ld = J({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": desc, "isPartOf": {"@type": "WebSite", "name": "OverlapIQ", "url": SITE + "/"}}) + \
          J({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -248,11 +265,19 @@ def hub():
 
 if __name__ == '__main__':
     d = os.path.join(OUT, 'fund-overlap'); os.makedirs(d, exist_ok=True)
-    for old in os.listdir(d):
-        if old.endswith('.html'): os.remove(os.path.join(d, old))
+    # Pages are overwritten, never deleted, so a URL that is already indexed keeps working.
     urls = []
     for a in ids:
         h, u = page_for(a); open(os.path.join(d, F[a]['slug'] + '.html'), 'w', encoding='utf-8').write(h); urls.append(u)
     h, u = hub(); open(os.path.join(OUT, 'fund-overlap.html'), 'w', encoding='utf-8').write(h)
     json.dump({'urls': [u] + urls, 'funds': [{'slug': F[i]['slug'], 'name': F[i]['name'], 'cat': F[i]['cat']} for i in ids]}, open(os.path.join(os.path.dirname(OUT.rstrip('/')) or '.', 'fund_pages_manifest.json'), 'w'))
+    sm_p = os.path.join(ROOT, 'static', 'sitemap.xml')
+    if os.path.exists(sm_p):
+        today = __import__('datetime').date.today().isoformat()
+        live = sorted(f[:-5] for f in os.listdir(d) if f.endswith('.html'))
+        sm = open(sm_p, encoding='utf-8').read()
+        sm = re.sub(r'<url><loc>https://www\.overlapiq\.in/fund-overlap[^<]*</loc>.*?</url>\n?', '', sm)
+        block = f'<url><loc>{SITE}/fund-overlap</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n' + ''.join(
+            f'<url><loc>{SITE}/fund-overlap/{sl}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>\n' for sl in live)
+        open(sm_p, 'w', encoding='utf-8').write(sm.replace('</urlset>', block + '</urlset>'))
     print(M, 'fund pages + hub written to', OUT)
