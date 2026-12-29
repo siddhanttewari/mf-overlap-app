@@ -74,7 +74,7 @@ TT_CAT = {'Large Cap': 'Large Cap', 'Large & Mid Cap': 'Large & Mid Cap', 'Mid C
           'Flexi Cap': 'Flexi Cap', 'Multi Cap': 'Multi Cap', 'ELSS': 'ELSS (Tax Saver)', 'Focused': 'Focused', 'Value': 'Value',
           'Contra': 'Value', 'Dividend Yield': 'Dividend Yield', 'Sectoral/Thematic': 'Sectoral / Thematic', 'Thematic': 'Sectoral / Thematic',
           'Balanced Advantage': 'Balanced Advantage', 'Dynamic Asset Allocation': 'Balanced Advantage', 'Equity Savings': 'Equity Savings',
-          'Aggressive Hybrid': 'Aggressive Hybrid', 'Multi Asset Allocation': 'Multi Asset', 'Balanced Hybrid': 'Aggressive Hybrid'}
+          'Aggressive Hybrid': 'Aggressive Hybrid', 'Multi Asset Allocation': 'Multi Asset', 'Balanced Hybrid': 'Aggressive Hybrid', 'Index': 'Index Fund'}
 if 'Multi Asset' not in CAT_ORDER:
     CAT_ORDER.append('Multi Asset')
 
