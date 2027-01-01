@@ -31,7 +31,7 @@
     }).join('') + '<li><b>' + r.length + '. ' + r[r.length - 1].name + ' (most expensive)</b><span>' + inr(r[r.length - 1].total) + '</span></li>';
     document.getElementById('oe-go').href = '/us-investing-cost-calculator?a=' + s.yearlyInr + '&f=' + s.transfersPerYear + '&y=5&b=' + b.id;
   }
-  fetch('/data/us-platform-fees.json?v=2').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/data/us-platform-fees.json?v=3').then(function (r) { return r.json(); }).then(function (j) {
     D = j; var sel = document.getElementById('oe-b');
     D.banks.filter(function (b) { return b.id !== 'custom'; }).forEach(function (b) { var o = document.createElement('option'); o.value = b.id; o.textContent = b.name; sel.appendChild(o); });
     ['oe-a', 'oe-f', 'oe-b'].forEach(function (id) { var e = document.getElementById(id); e.addEventListener('input', run); e.addEventListener('change', run); });

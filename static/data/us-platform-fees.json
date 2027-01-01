@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2027-01-01",
   "usdInr": {
-    "rate": 92.93,
-    "date": "2026-12-02",
+    "rate": 93.64,
+    "date": "2026-12-29",
     "source": "RBI reference rate (via MSE)"
   },
   "bank": {
@@ -23,7 +23,7 @@
   "platforms": [
     {
       "id": "indmoney",
-      "name": "INDmoney",
+      "name": "INDmoney (Plan A)",
       "route": "GIFT City (IFSCA Global Access)",
       "brokerage": {
         "type": "pct",
@@ -42,7 +42,31 @@
       "status": "",
       "fractional": true,
       "sip": true,
-      "notes": "Zero account, deposit and withdrawal fees. UCITS ETFs available.",
+      "notes": "Plan A: 0.25% a trade, max USD 25, plus GST. Zero account, deposit and withdrawal fees. UCITS ETFs available.",
+      "source": "https://www.indmoney.com/pricing?type=us-stocks"
+    },
+    {
+      "id": "indmoney_b",
+      "name": "INDmoney (Plan B)",
+      "route": "GIFT City (IFSCA Global Access)",
+      "brokerage": {
+        "type": "pct",
+        "pct": 0.1,
+        "minUsd": 0.6,
+        "maxUsd": 10
+      },
+      "gst": true,
+      "ifscaPct": 0.005,
+      "fx": {
+        "type": "bank"
+      },
+      "remit": "bank",
+      "subscriptionInrYear": 0,
+      "withdrawalUsd": 0,
+      "status": "",
+      "fractional": true,
+      "sip": true,
+      "notes": "Plan B: 0.10% a trade (min USD 0.60, max USD 10) plus GST, zero brokerage on SIPs (not modelled). Chosen in the INDmoney app; the pricing page states no plan fee.",
       "source": "https://www.indmoney.com/pricing?type=us-stocks"
     },
     {
@@ -154,8 +178,7 @@
       "gst": true,
       "ifscaPct": 0.005,
       "fx": {
-        "type": "fixedPct",
-        "pct": 0.5
+        "type": "bank"
       },
       "remit": "bank",
       "subscriptionInrYear": 0,
@@ -163,7 +186,7 @@
       "status": "Beta",
       "fractional": true,
       "sip": true,
-      "notes": "Negotiated 0.5% currency markup over the RBI rate when adding funds. Funding from five banks only (HDFC, ICICI, Axis, Kotak, IDFC FIRST).",
+      "notes": "Currency markup of 0.4% to 1.4% over the RBI rate when adding funds (per Zerodha), so your bank markup setting is used. Funding from five banks only (HDFC, ICICI, Axis, Kotak, IDFC FIRST).",
       "source": "https://support.zerodha.com/category/trading-and-markets/general-kite/global-investing/articles/charges-for-us-investing"
     },
     {
@@ -172,9 +195,9 @@
       "route": "GIFT City (via ViewTrade)",
       "brokerage": {
         "type": "pct",
-        "pct": 0.25,
+        "pct": 0.1,
         "minUsd": 0.01,
-        "maxUsd": null
+        "maxUsd": 10
       },
       "gst": true,
       "ifscaPct": 0,
@@ -187,8 +210,8 @@
       "status": "",
       "fractional": true,
       "sip": true,
-      "notes": "0.25% on buys and sells, no cap. Free deposits and withdrawals. GST assumed at 18%.",
-      "source": "https://dhan.co/support/platforms/us-stocks/how-does-brokerage-work-is-it-charged-on-buy-and-sell-both/"
+      "notes": "0.10% on buys and sells, max USD 10 an order. Free deposits and withdrawals. GST assumed at 18%.",
+      "source": "https://dhan.co/support/platforms/us-stocks/how-does-brokerage-work-is-it-charged-on-buy-and-sell-both-for-us-stocks/"
     },
     {
       "id": "upstox",
@@ -201,7 +224,7 @@
         "maxUsd": null
       },
       "gst": true,
-      "ifscaPct": 0,
+      "ifscaPct": 0.005,
       "fx": {
         "type": "bank"
       },
@@ -211,7 +234,7 @@
       "status": "",
       "fractional": true,
       "sip": false,
-      "notes": "0.1% or USD 1, whichever is higher, plus GST.",
+      "notes": "0.1% or USD 1, whichever is higher, plus GST and the 0.005% IFSCA turnover fee.",
       "source": "https://upstox.com/help-center/how-are-charges-calculated-on-us-stocks-264397/"
     },
     {
@@ -225,18 +248,18 @@
         "maxUsd": null
       },
       "gst": true,
-      "ifscaPct": 0,
+      "ifscaPct": 0.005,
       "fx": {
         "type": "bank"
       },
       "remit": "bank",
       "subscriptionInrYear": 0,
       "withdrawalUsd": 0,
-      "status": "Zero brokerage until Dec 2026",
+      "status": "",
       "fractional": true,
       "sip": false,
-      "notes": "Brokerage waived until December 2026, then 0.1% with a USD 0.99 minimum from January 2027 (used here).",
-      "source": "https://yourstory.com/2026/10/angel-one-zerodha-expand-us-stock-investing-access-for-indian-investors"
+      "notes": "0.1% a trade with a USD 0.99 minimum (excl. GST), plus the 0.005% IFSCA turnover fee. FX at bank rates. The launch brokerage waiver ended in December 2026.",
+      "source": "https://www.angelone.in/exchange-transaction-charges"
     },
     {
       "id": "tickertape",
@@ -249,7 +272,7 @@
         "maxUsd": 25
       },
       "gst": true,
-      "ifscaPct": 0,
+      "ifscaPct": 0.005,
       "fx": {
         "type": "bank"
       },
@@ -294,11 +317,19 @@
     },
     {
       "name": "Kotak Neo",
-      "why": "Runs on Interactive Brokers; IBKR pricing applies."
+      "why": "Kotak lists a flat USD 1.99 a trade for US markets, but not its other fees (GST, IFSCA, forex) on one page."
     },
     {
       "name": "Stockal",
       "why": "Full current fee schedule not published on its site."
+    },
+    {
+      "name": "Samco",
+      "why": "Publishes 0.1% brokerage (min USD 0.10) and a USD 1.18 gateway fee on deposits under USD 1,100, but not GST or IFSCA; under review."
+    },
+    {
+      "name": "Millions (Raise)",
+      "why": "Launched Nov 2026 with zero brokerage reported in the press; no official fee page found yet."
     },
     {
       "name": "NSE IX US stock receipts",
@@ -337,8 +368,8 @@
       "name": "Kotak Mahindra Bank",
       "smallInr": 1000,
       "largeInr": 1000,
-      "note": "Online: Rs 500 processing + Rs 500 correspondent charges, plus GST",
-      "source": "https://www.kotak.bank.in/en/digital-banking/insta-services/send-money-abroad.html"
+      "note": "Online: Rs 1,000 + tax per LRS remittance",
+      "source": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/Important-Customer-Information/Banking-Policies/fx-services.pdf"
     },
     {
       "id": "sbi",

@@ -95,7 +95,7 @@ details.uc-faq div{padding:0 16px 14px;color:#475569;font-size:14px;line-height:
 
 <main class="uc-wrap">
   <nav class="text-sm text-slate-500 mb-4"><a href="/" class="hover:text-indigo-600">Home</a> <span class="mx-1">›</span> <a href="/international" class="hover:text-indigo-600">International Hub</a> <span class="mx-1">›</span> <span class="text-slate-700">US Investing Cost Calculator</span></nav>
-  <div class="text-xs font-semibold mb-2"><span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">Free tool</span> <span class="text-slate-400 ml-1">Fees checked <span id="checkedDate">7 Dec 2026</span></span></div>
+  <div class="text-xs font-semibold mb-2"><span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">Free tool</span> <span class="text-slate-400 ml-1">Fees checked <span id="checkedDate">1 Jan 2027</span></span></div>
   <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-2">What will US investing really cost you?</h1>
   <p class="text-lg text-slate-600 mb-5">Enter how much you plan to invest and see the full cost on 11 Indian platforms: brokerage, your bank's currency markup and transfer fees, GST and TCS. Most people only compare brokerage, which is usually the smallest part.</p>
 
@@ -164,7 +164,7 @@ details.uc-faq div{padding:0 16px 14px;color:#475569;font-size:14px;line-height:
 
   <h2 class="uc-h2">How we worked it out</h2>
   <ul class="uc-p" style="padding-left:20px;list-style:disc">
-    <li><strong>Currency markup:</strong> your bank's markup over the RBI rate on money going out and coming back. Zerodha publishes a negotiated 0.5% on money going in, so we use that for Zerodha.</li>
+    <li><strong>Currency markup:</strong> your bank's markup over the RBI rate on money going out and coming back. Zerodha now quotes 0.4% to 1.4% over the RBI rate on money going in, so your bank markup setting is used for Zerodha too.</li>
     <li><strong>Bank transfer fee:</strong> charged per outward remittance by your bank, plus 18% GST. Appreciate states no remittance fee, so none is added for it.</li>
     <li><strong>GST on currency conversion:</strong> the statutory GST slab on the value of currency exchanged, applied to every transfer and to the money coming home.</li>
     <li><strong>Brokerage:</strong> each platform's published rate, minimum and cap, plus 18% GST for India-based GIFT City platforms and the 0.005% IFSCA turnover fee where the platform lists it. US regulatory fees on selling are included.</li>
@@ -302,7 +302,7 @@ details.uc-faq div{padding:0 16px 14px;color:#475569;font-size:14px;line-height:
     el('fxNote').textContent='₹'+D.usdInr.rate+' per USD, '+D.usdInr.source+' on '+new Date(D.usdInr.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
     features(); render();
   }
-  fetch('/data/us-platform-fees.json?v=2').then(function(r){return r.json();}).then(function(j){D=j;init();}).catch(function(){el('verdict').innerHTML='<h2>Could not load the fee data</h2><p>Please refresh the page.</p>';});
+  fetch('/data/us-platform-fees.json?v=3').then(function(r){return r.json();}).then(function(j){D=j;init();}).catch(function(){el('verdict').innerHTML='<h2>Could not load the fee data</h2><p>Please refresh the page.</p>';});
 })();
 </script>
 </body>
